@@ -374,7 +374,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // ---------- online duel
 // Two browsers exchange small game states through public MQTT relays. Each side repeats its whole state
 // every two seconds, so a dropped connection or a phone switching apps heals by itself.
-const SITE='https://jageroy.github.io/',RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const SITE='https://jageroy.github.io/',RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:',HURRY=20;
 let N=null;
 const dist=x=>x.d==null?'לא ננעץ':x.bull?'בול':`<bdi>${kmt(x.d)}</bdi> ק״מ`;
