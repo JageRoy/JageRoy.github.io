@@ -69,8 +69,24 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 #go{white-space:nowrap}
 #lob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:22px;text-align:center}
 #lob h2{font-size:30px}#lob .big{font-size:56px;letter-spacing:.06em;margin:10px 0 4px}#lob p{margin:6px 0 14px}#lob .row{justify-content:center}#lob a.cta,#lob a.alt{text-decoration:none;color:#1d2411;display:inline-block}#lob a.alt{color:#fff}
+.ros{list-style:none;margin:10px 0 14px;padding:0;text-align:start;max-height:34vh;overflow:auto}
+.ros li{display:flex;gap:10px;align-items:center;min-height:46px;border-top:2px solid #ffffff3d}.ros li>b{flex:1;font:400 18px/1.2 "Secular One",Arial,sans-serif;overflow-wrap:anywhere}.ros small{font-size:14px;color:#ffe48a}.ros .off{opacity:.55}
+.ros .kick{min-height:36px;padding:3px 12px;border-radius:8px;border:2px solid #ffffff90;font-size:14px;font-weight:700}.ros .kick.sure{background:#d3321d;border-color:#fff}
+.pd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.lab{display:block;text-align:start;font-weight:700;margin:12px 0 5px}
+#lob .full{width:100%;margin-top:14px}
+.vq{font:400 20px/1.2 "Secular One",Arial,sans-serif;text-align:start;margin:14px 0 8px}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.vo button{position:relative;overflow:hidden;background:#fff;color:var(--ink);border-radius:10px;padding:8px 11px;text-align:start;min-height:64px;border:3px solid #fff}
+.vo i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:#ffe27a;transition:width .3s}.vo button>span{position:relative;display:flex;justify-content:space-between;gap:8px;font:400 18px/1.2 "Secular One",Arial,sans-serif}.vo small{position:relative;display:block;font-size:13px;line-height:1.25;height:1.3em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#3c564f}
+.vo .my{border-color:#d3321d}.vo .win{background:#ffc917;border-color:#fff;outline:3px solid #ffc917}.vo .win i{background:#ffc917}.vo .lose{opacity:.45}
+.vb{height:7px;border-radius:9px;background:#ffffff38;margin:10px 0;overflow:hidden}.vb i{display:block;height:100%;background:var(--yel);transform-origin:right}
+#board{position:absolute;top:calc(var(--t) + 122px);right:var(--r);width:min(350px,calc(100% - 32px));max-height:calc(100% - 160px - var(--t));padding:14px 16px;display:flex;flex-direction:column}
+#board h2{font-size:24px}#board p{margin:4px 0 8px;font-size:14px}.rk{list-style:none;margin:0;padding:0;overflow:auto;min-height:0}
+.rk li,#end li.net{display:grid;grid-template-columns:22px 14px 1fr auto 62px;gap:8px;align-items:center;min-height:36px;border-top:2px solid #ffffff3d;font-size:15px}.rk li>b:nth-of-type(1),#end li.net>b:nth-of-type(1){text-align:start;overflow-wrap:anywhere;line-height:1.15}.rk li>b:last-child,#end li.net>b:last-child{text-align:end;color:#ffd640}.rk .me,#end .net.me{background:#ffffff24}
+#board .bf{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px}#board .bf .cta{padding:8px 18px;font-size:18px}
 #lob form{display:flex;gap:10px;margin:16px 0 14px;padding-top:16px;border-top:2px solid #ffffff3d}
-#lob input{flex:1;font:400 22px "Secular One",Arial,sans-serif;text-align:center;direction:ltr;border:0;border-radius:10px;padding:8px;color:var(--ink);background:#fff;min-height:48px}
+#lob input{width:100%;flex:1;font:400 22px "Secular One",Arial,sans-serif;text-align:center;border:0;border-radius:10px;padding:8px;color:var(--ink);background:#fff;min-height:48px}
 #lobS{font-weight:700;color:#ffe48a}#lobS::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yel);margin-inline-end:8px;animation:pu 1.1s infinite alternate}#lobS.bad{color:#ffd0c7}#lobS.bad::before{background:#ff6a4d;animation:none}@keyframes pu{to{opacity:.25}}
 #opts{position:absolute;bottom:calc(var(--b) + 6px);left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 32px));display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #opts button{background:#fff;color:var(--ink);border-radius:11px;padding:10px 12px;min-height:58px;font:400 20px/1.15 "Secular One",Arial,sans-serif;box-shadow:0 4px 0 #0f4654,0 10px 18px #0a2b3340;overflow-wrap:anywhere}
@@ -91,6 +107,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:18px;background:var(--sea)}
 @media(max-width:640px){
+#board{top:auto;bottom:calc(var(--b) + 6px);right:16px;max-height:46%;padding:11px 14px}#hud:has(#board:not([hidden])) .zoom{display:none}#lob{padding:18px 16px}
 #hud:has(#res:not([hidden])) .zoom{display:none}
 #home{width:100%;inset-block:29% 0;padding:9px 11px var(--b);-webkit-mask:linear-gradient(#0000,#000 9px)}
 .top{padding:15px 17px 16px}.st{padding-inline:13px}
@@ -118,6 +135,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
  <div class="zoom"><button class="ic" id="zi" aria-label="התקרבות"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="zo" aria-label="התרחקות"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></button></div>
  <div class="act" id="act"><button class="cta" id="go" disabled>לחצו על המפה</button><button id="ask">רמז<small>פחות רבע מהניקוד</small></button></div>
  <div id="opts" hidden></div>
+ <div class="sign" id="board" hidden></div>
  <div class="sign" id="res" hidden><div class="big" id="rk"></div><div><h2 id="rv"></h2><p id="rd"></p><p id="rf"></p></div><button class="cta" id="next">הבא</button></div>
 </section>
 <section id="end" class="sign up" hidden></section>
@@ -145,7 +163,7 @@ const MODES=[
  {m:'day',n:'משחק מהיר',d:'5 יישובים חדשים בכל פעם',c:'#1c5fa8',s:34,k:'quick',u:'נקודות',i:pinI},
  {m:'blitz',n:'בזק',d:'דקה אחת, כמה שיותר יישובים',c:'#c5301f',s:34,k:'blitz',u:'נקודות',i:'<path d="M23 7L13 22h7l-2 11 11-16h-7z" fill="#fff"/>'},
  {m:'duel',n:'דו־קרב',d:'שניים על אותו מכשיר, הקרוב מנצח',c:'#0f8a63',s:34,i:'<path d="M14 30V20M28 30V20" stroke="#fff" stroke-width="2.400"/><circle cx="14" cy="15" r="5" fill="#ff7a63"/><circle cx="28" cy="15" r="5" fill="#8cc4ff"/>'},
- {m:'net',n:'דו־קרב אונליין',d:'שולחים קישור לחבר, כל אחד מהטלפון שלו',c:'#1c5fa8',i:'<circle cx="21" cy="25" r="3" fill="#fff"/><path d="M14.500 19.500a9 9 0 0 1 13 0M10 14.500a15.500 15.500 0 0 1 22 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>'},
+ {m:'net',n:'אונליין',d:'לובי עם חברים, כל אחד מהטלפון שלו',c:'#1c5fa8',i:'<circle cx="21" cy="25" r="3" fill="#fff"/><path d="M14.500 19.500a9 9 0 0 1 13 0M10 14.500a15.500 15.500 0 0 1 22 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/>'},
  {m:'fuel',n:'מיכל דלק',d:'כל סטייה שורפת דלק',c:'#c5301f',s:30,k:'fuel',u:'יישובים',i:'<path d="M13 31V10h11v21zM24 17h3v9a2 2 0 0 0 4 0V16l-4-4" fill="none" stroke="#fff" stroke-width="2.400" stroke-linejoin="round"/><path d="M16 13h5v5h-5z" fill="#fff"/>'},
  {m:'rev',n:'הפוך על הפוך',d:'רואים נקודה, מזהים את היישוב',c:'#1c5fa8',k:'rev',u:'מתוך 10',i:'<text x="21" y="28" text-anchor="middle" font-size="23" fill="#fff" font-family="Secular One,Arial">?</text>'},
  {m:'north',n:'מי יותר צפוני',d:'ממשיכים עד הטעות הראשונה',c:'#0f8a63',k:'north',u:'ברצף',i:'<path d="M21 8l8 22-8-5-8 5z" fill="#fff"/>'}];
@@ -234,12 +252,12 @@ function draw(now){
  if(!G&&!$('home').hidden){const used=[];for(const p of P)if(S.found[p.n]){const x=sx(p.x),y=sy(p.y);g.fillStyle='#fff';g.beginPath();g.arc(x,y,4.6,0,7);g.fill();g.fillStyle='#d3321d';g.beginPath();g.arc(x,y,3.1,0,7);g.fill();const w=p.n.length*8+10;if(!used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<17)){used.push([x,y,w]);halo(p.n,x,y-13,'14px '+F,'#17302b')}}}
  const RED=['#ec4a33','#a31f0f'],BLU=['#3d8ff0','#154a94'];
  if(T){const t=calm?1:Math.min(1,(now-G.tAt)/(G.mode=='blitz'?250:700)),e=1-(1-t)**3,px=sx(G.p.x),py=sy(G.p.y),M=G.marks;
-  const used=[[px,py-20,120]];if(t>=1&&G.mode!='blitz'){let c=0;for(const p of P){if(p==G.p||c>8)continue;const x=sx(p.x),y=sy(p.y);if(x<30||x>W-30||y<110||y>H-120)continue;const w=p.n.length*8+14;if(used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<26))continue;used.push([x,y,w]);c++;g.fillStyle='#17302b';g.beginPath();g.arc(x,y,3,0,7);g.fill();halo(p.n,x,y-11,'500 14px '+F2,'#17302b')}}
-  for(const m of M){const ax=sx(m.pin[0]),ay=sy(m.pin[1]),c=m.w?BLU:RED;g.lineCap='butt';for(const[w,q]of[[6,'#fff8e0'],[3,c[1]]]){g.lineWidth=w;g.strokeStyle=q;g.setLineDash(w>4?[]:[9,6]);g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+(px-ax)*e,ay+(py-ay)*e);g.stroke()}g.setLineDash([]);pin(ax,ay,...c)}
+  const used=[[px,py-20,120]];if(t>=1&&G.mode!='blitz'&&G.mode!='net'){let c=0;for(const p of P){if(p==G.p||c>8)continue;const x=sx(p.x),y=sy(p.y);if(x<30||x>W-30||y<110||y>H-120)continue;const w=p.n.length*8+14;if(used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<26))continue;used.push([x,y,w]);c++;g.fillStyle='#17302b';g.beginPath();g.arc(x,y,3,0,7);g.fill();halo(p.n,x,y-11,'500 14px '+F2,'#17302b')}}
+  for(const m of M){const ax=sx(m.pin[0]),ay=sy(m.pin[1]),c=m.c||(m.w?BLU:RED);g.lineCap='butt';for(const[w,q]of[[6,'#fff8e0'],[3,c[1]]]){g.lineWidth=w;g.strokeStyle=q;g.setLineDash(w>4?[]:[9,6]);g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+(px-ax)*e,ay+(py-ay)*e);g.stroke()}g.setLineDash([]);if(m.dot){g.fillStyle='#fff';g.beginPath();g.arc(ax,ay,6,0,7);g.fill();g.fillStyle=c[0];g.beginPath();g.arc(ax,ay,4.5,0,7);g.fill()}else pin(ax,ay,...c);if(m.nick)halo(m.nick,ax,ay-(m.dot?14:55),'700 14px '+F2,'#17302b')}
   if(t>=1||!M.length){g.fillStyle='#fff';g.beginPath();g.arc(px,py,8,0,7);g.fill();g.fillStyle='#075d43';g.beginPath();g.arc(px,py,5,0,7);g.fill();
    const nr=M.map(m=>[sx(m.pin[0])-px,sy(m.pin[1])-py]).filter(q=>Math.abs(q[0])<90&&q[1]>-12&&q[1]<75);tag(G.p.n,px,py+(nr.length&&!nr.some(q=>q[1]>50)?32:-30),1)}
   if(t<1)dirty=true}
- else if(G&&G.pin&&!G.over){const t=calm?1:Math.min(1,(now-G.pAt)/260);pin(sx(G.pin[0]),sy(G.pin[1]),...(G.mode=='duel'&&G.turn||G.mode=='net'&&N&&N.role=='g'?BLU:RED),(1-t)**2*46);if(t<1)dirty=true}
+ else if(G&&G.pin&&!G.over){const t=calm?1:Math.min(1,(now-G.pAt)/260);pin(sx(G.pin[0]),sy(G.pin[1]),...(G.mode=='net'?G.col:G.mode=='duel'&&G.turn?BLU:RED),(1-t)**2*46);if(t<1)dirty=true}
  if(G&&G.mode=='rev'&&!G.shown&&!G.over){const x=sx(G.p.x),y=sy(G.p.y);for(const[q,c]of[[15,'#ffffff80'],[10,'#fff'],[6.5,'#d3321d']]){g.fillStyle=c;g.beginPath();g.arc(x,y,q,0,7);g.fill()}tag('?',x,y-36,1)}
  if(G&&G.mode=='north'&&G.shown){const[a,b]=[...G.two].sort((a,b)=>a.y-b.y);g.lineWidth=2.5;g.setLineDash([8,6]);g.strokeStyle='#a31f0f';const y=sy(a.y);g.beginPath();g.moveTo(sx(wx(34.2)),y);g.lineTo(sx(wx(35.95)),y);g.stroke();g.setLineDash([]);
   for(const[q,o]of[[a,-26],[b,28]]){const x=sx(q.x),y=sy(q.y);g.fillStyle='#fff';g.beginPath();g.arc(x,y,8,0,7);g.fill();g.fillStyle=o<0?'#d3321d':'#075d43';g.beginPath();g.arc(x,y,5,0,7);g.fill();tag(q.n,x,y+o,1)}}
@@ -282,18 +300,17 @@ function home(){G=null;$('hud').hidden=$('end').hidden=true;$('home').hidden=fal
  $('stages').innerHTML=MODES.map(m=>`<button class="st" data-m="${m.m}">${badge(m)}<span><b>${m.n}</b><small>${m.d}</small></span>${m.k&&S[m.k]?`<em><b>${nf(S[m.k])}</b>שיא</em>`:'<em></em>'}</button>`).join('');
  const n=P.filter(p=>S.found[p.n]).length;$('mineTxt').textContent=n?`${n} מתוך ${P.length} יישובים כבר על המפה שלכם`:`כל יישוב שתנעצו בול יופיע כאן על המפה, מתוך ${P.length}`;$('mineBar').style.width=n/P.length*100+'%';
  fly(fit(geo(ALL)),700)}
-$('stages').onclick=e=>{const b=e.target.closest('.st');if(b)b.dataset.m=='net'?lobby():start(b.dataset.m)};
-$('bHome').onclick=home;
+$('stages').onclick=e=>{const b=e.target.closest('.st');if(b)b.dataset.m=='net'?gate():start(b.dataset.m)};
+$('bHome').onclick=()=>{if(N&&N.role=='h'&&!(N.arm>Date.now())){N.arm=Date.now()+4000;$('hint').hidden=false;$('hint').textContent='לחיצה נוספת סוגרת את הלובי לכולם';setTimeout(()=>{if(G&&G.mode=='net')$('hint').hidden=true},4000);return}home()};
 function start(mode){
  G={mode,st:MD[mode],log:[],sum:0,fuel:TANK,left:BLITZ,wins:[0,0],list:[]};
  const quiz=mode=='rev'||mode=='north';
- if(mode=='net'){G.list=N.list.map(i=>P.find(p=>p.i==i));netReplay()}
  if(mode=='day'||mode=='duel')G.list=[[0,20],[20,60],[60,110],[110,180],[180,P.length]].map(q=>fresh(...q));
  $('home').hidden=$('end').hidden=$('lob').hidden=true;$('hud').hidden=false;$('hud').classList.toggle('q',quiz);app.classList.toggle('play',!quiz);
- $('score').hidden=mode=='fuel';$('gauge').hidden=mode!='fuel';const vs=mode=='duel'||mode=='net',gu=mode=='net'&&N.role=='g';$('score2').hidden=!vs;$('score').classList.toggle('p0',vs&&!gu);$('score').classList.toggle('p1',gu);$('score2').classList.toggle('p1',!gu);$('score2').classList.toggle('p0',gu);$('score2').lastChild.textContent=mode=='net'?'היריב':'כחול';
- $('score').lastElementChild.textContent=mode=='duel'?'אדום':mode=='net'?'אתם':mode=='rev'?'נכונות':mode=='north'?'ברצף':'נקודות';
- hudNums();if(mode=='net'&&G.log.length>=5)return finish();round();if(mode=='net')netCheck()}
-function hudNums(){$('score').firstChild.textContent=nf(G.mode=='duel'||G.mode=='net'?G.wins[0]:G.sum);$('score2').firstChild.textContent=G.wins[1];$('fuel').textContent=Math.max(0,Math.round(G.fuel))+' ק״מ';$('needle').style.transform=`rotate(${-82+164*Math.max(0,Math.min(1,G.fuel/TANK))}deg)`}
+ $('score').hidden=mode=='fuel';$('gauge').hidden=mode!='fuel';$('score2').hidden=mode!='duel';$('score').classList.toggle('p0',mode=='duel');$('board').hidden=true;
+ $('score').lastElementChild.textContent=mode=='duel'?'אדום':mode=='rev'?'נכונות':mode=='north'?'ברצף':'נקודות';
+ hudNums();round()}
+function hudNums(){$('score').firstChild.textContent=nf(G.mode=='duel'?G.wins[0]:G.sum);$('score2').firstChild.textContent=G.wins[1];$('fuel').textContent=Math.max(0,Math.round(G.fuel))+' ק״מ';$('needle').style.transform=`rotate(${-82+164*Math.max(0,Math.min(1,G.fuel/TANK))}deg)`}
 const swing=()=>{const q=$('plate');q.classList.remove('swing');void q.offsetWidth;q.classList.add('swing')};
 function round(){
  const n=G.log.length,m=G.mode;
@@ -351,8 +368,8 @@ function lock(){if(G&&G.mode=='net')return netLock();if(!G||G.shown||G.over||!G.
  $('rd').hidden=bull;if(!bull){const a=Math.atan2(p.x-G.pin[0],-(p.y-G.pin[1]));$('rd').textContent='היה צריך לנעוץ יותר '+DIR[(Math.round(a/(Math.PI/4))+8)%8]}
  $('rf').textContent=facts(p);$('next').textContent=done()?'לסיכום':'הבא';frameMarks()}
 const done=()=>({fuel:()=>G.fuel<=0,blitz:()=>G.left<=0,rev:()=>G.log.length>=10,north:()=>!G.log.at(-1).ok}[G.mode]||(()=>G.log.length>=5))();
-function next(){if(!G||!G.shown)return;if(done())return finish();round();if(G.mode=='net'){status();netCheck()}}
-$('next').onclick=()=>G&&G.mode=='net'&&G.gone?home():G&&G.wait?ready():next();
+function next(){if(!G||!G.shown||G.mode=='net')return;if(done())return finish();round()}
+$('next').onclick=()=>G&&G.wait?ready():next();
 function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=null;G.two=null;$('hud').hidden=true;app.classList.remove('play');const e=$('end');
  const best=v=>{const k=G.st.k,rec=v>(S[k]||0);S[k]=Math.max(S[k]||0,v);return rec?'זה שיא חדש!':S[k]?'השיא שלכם: '+nf(S[k]):''};
  const rows=l=>`<ol>${l.map(x=>`<li><span>${esc(x.p.n)}</span><span>${x.bull?'בול':`<bdi>${kmt(x.d)}</bdi> ק״מ`}</span>${m=='fuel'?'':`<b>${nf(x.pts)}</b>`}</li>`).join('')}</ol>`;
@@ -363,21 +380,21 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
  if(m=='rev')h=top(G.sum>8?'מכירים כל פינה':'הפוך על הפוך',G.sum,'תשובות נכונות מתוך 10. '+best(G.sum))+(L.some(x=>!x.ok)?`<ol>${L.filter(x=>!x.ok).map(x=>`<li><span>${esc(x.p.n)}</span><span>עניתם ${esc(x.said.n)}</span></li>`).join('')}</ol>`:'');
  if(m=='north'){const x=L.at(-1);h=top('הרצף נקטע',G.sum,'תשובות נכונות ברצף. '+best(G.sum))+`<p>${esc(x.p.n)} צפונית יותר מ${esc(x.said.n)}.</p>`}
  if(m=='duel'){const w=G.wins[0]>G.wins[1]?0:1,t=(x,q)=>`<span class="${q?'w':''}">${x.bull?'בול':`<bdi>${kmt(x.d)}</bdi> ק״מ`}</span>`;h=top('ה'+PLR[w]+' ניצח',`<bdi>${G.wins[w]}</bdi> מול <bdi>${G.wins[1-w]}</bdi>`,'הקרוב יותר בכל יישוב מסומן בצהוב.')+`<ol><li class="duel"><span></span><span><i class="dot"></i>אדום</span><span><i class="dot b"></i>כחול</span></li>${L.map(x=>`<li class="duel"><span>${esc(x.p.n)}</span>${t(x.a,!x.w)}${t(x.b,x.w)}</li>`).join('')}</ol>`;more='קרב חוזר'}
- if(m=='net'){const[a,b]=G.wins,t=(x,q)=>`<span class="${q?'w':''}">${dist(x)}</span>`,gu=N&&N.role=='g';h=top(a>b?'ניצחתם!':a<b?'היריב ניצח':'תיקו',`<bdi>${a}</bdi> מול <bdi>${b}</bdi>`,'הקרוב יותר בכל יישוב מסומן בצהוב.')+`<ol><li class="duel"><span></span><span><i class="dot ${gu?'b':''}"></i>אתם</span><span><i class="dot ${gu?'':'b'}"></i>היריב</span></li>${L.map(x=>`<li class="duel"><span>${esc(x.p.n)}</span>${t(x.a,x.w==0)}${t(x.b,x.w==1)}</li>`).join('')}</ol>`;more='קרב חוזר'}
  save();e.innerHTML=h+`<div class="row"><button class="cta" id="eR">${more}</button>${m=='day'?'<button class="alt" id="eC">העתקת התוצאה</button>':''}<button class="alt" id="eH">לתפריט</button></div>`;e.hidden=false;e.scrollTop=0;
- $('eR').onclick=()=>m=='net'?again():start(m);if(m=='net')netEnd();$('eH').onclick=home;
+ $('eR').onclick=()=>start(m);$('eH').onclick=home;
  if($('eC'))$('eC').onclick=async()=>{const t=`איפה זה בארץ, משחק מהיר: ${nf(o.sum)} נקודות\n`+L.map(x=>x.bull?'🎯':x.d<15?'🟩':x.d<40?'🟨':'🟥').join('');try{await navigator.clipboard.writeText(t);$('eC').textContent='הועתק'}catch(e){$('eC').textContent='ההעתקה נחסמה'}};
  G.log=m=='fuel'||m=='blitz'?L.slice(-6):m=='north'?L.slice(-8):L;
  const A=G.log.flatMap(l=>[[l.p.x,l.p.y],...(l.marks||[]).map(q=>q.pin)]),X=A.map(a=>a[0]),Y=A.map(a=>a[1]);fly(fit([Math.min(...X)-90,Math.min(...Y)-90,Math.max(...X)+90,Math.max(...Y)+60]),900);
  [523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3));dirty=true}
 
-// ---------- online duel
-// Two browsers exchange small game states through public MQTT relays. Each side repeats its whole state
-// every two seconds, so a dropped connection or a phone switching apps heals by itself.
-const BUILD='5',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
-const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:',HURRY=20;
+// ---------- online lobby
+// The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
+// publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
+// dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
+const BUILD='6',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
+const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3;
 let N=null;
-const dist=x=>x.d==null?'לא ננעץ':x.bull?'בול':`<bdi>${kmt(x.d)}</bdi> ק״מ`;
 const TE=new TextEncoder(),TD=new TextDecoder();
 function relay(url,sub,got){let ws,buf=new Uint8Array(0),dead=false,wait=1000,up=false,seen=0;
  const str=t=>{const b=TE.encode(t);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let c=n%128;n=n/128|0;l.push(n?c|128:c)}while(n);return new Uint8Array([h,...l,...b])};
@@ -386,67 +403,134 @@ function relay(url,sub,got){let ws,buf=new Uint8Array(0),dead=false,wait=1000,up
   ws.onmessage=e=>{if(me!=ws)return;seen=Date.now();const a=new Uint8Array(e.data),c=new Uint8Array(buf.length+a.length);c.set(buf);c.set(a,buf.length);buf=c;
    for(;;){let i=1,n=0,m=1,b;if(buf.length<2)return;do{if(i>=buf.length)return;b=buf[i++];n+=(b&127)*m;m*=128}while(b&128);if(buf.length<i+n)return;const h=buf[0],q=buf.slice(i,i+n);buf=buf.slice(i+n);
     if(h==0x20&&q[1]==0){up=true;wait=1000;me.send(pkt(0x82,[0,1,...str(sub),0]));}
-    if(h==0x90&&N)N.send();
+    if(h==0x90&&N){N.send();netStatus()}
     if(h>>4==3){const t=q[0]<<8|q[1];try{got(JSON.parse(TD.decode(q.slice(2+t+(h&6?2:0)))))}catch(e){}}}};
   ws.onclose=()=>{if(me!=ws)return;up=false;setTimeout(open,wait);wait=Math.min(8000,wait*1.7)}};
  open();
  return{pub(t,o){if(up&&ws.readyState==1)try{ws.send(pkt(0x30,[...str(t),...TE.encode(o)]))}catch(e){}},ping(){if(up&&ws.readyState==1)try{ws.send(new Uint8Array([0xc0,0]))}catch(e){}},get up(){return up},wake(){if(!dead&&(!ws||ws.readyState>1||up&&Date.now()-seen>70000)){const o=ws;ws=null;up=false;try{o&&o.close()}catch(e){}open()}},end(){dead=true;try{ws.close()}catch(e){}}}}
-const keep=()=>{try{N?sessionStorage.setItem('eifoNet',JSON.stringify({code:N.code,role:N.role,id:N.id,to:N.to,g:N.g,a:N.a,list:N.list,me:N.me})):sessionStorage.removeItem('eifoNet')}catch(e){}};
-const newList=()=>[[0,20],[20,60],[60,110],[110,180],[180,P.length]].map(q=>fresh(...q).i);
-function connect(code,role){if(N)leave();let old=null;try{old=JSON.parse(sessionStorage.getItem('eifoNet'))}catch(e){}
- N={code,role,id:Math.random().toString(36).slice(2,10),to:null,g:role=='h'?1:0,a:0,list:role=='h'?newList():null,me:[],op:null,heard:0,on:false,born:Date.now()};
- if(old&&old.code==code&&old.role==role)Object.assign(N,old);
- const base='eifo-zeh-baaretz/v1/'+code+'/',mine=base+role,sub=base+(role=='h'?'g':'h'),n=N;
- n.links=RELAYS.map(u=>relay(u,sub,o=>{if(N==n)heard(o)}));
- n.send=bye=>{const o=JSON.stringify({v:1,id:n.id,to:n.to,g:n.g,a:n.a,list:role=='h'?n.list:null,me:n.me,gp:role=='h'&&n.op&&n.op.g==n.g?n.op.me:null,bye:bye?1:0});n.links.forEach(l=>l.pub(mine,o))};
- n.iv=setInterval(()=>{n.send();n.tick=(n.tick||0)+1;if(n.tick%10==0)n.links.forEach(l=>l.ping());status()},2000);
- try{history.replaceState(null,'','#r'+code)}catch(e){}keep()}
-function leave(){const n=N;N=null;clearInterval(n.iv);n.send(1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-const okPins=a=>Array.isArray(a)&&a.length<=5&&a.every(q=>q===0||Array.isArray(q)&&q.length==2&&q.every(Number.isFinite));
-const okList=a=>Array.isArray(a)&&a.length==5&&a.every(i=>Number.isInteger(i)&&i>=0&&i<P.length);
-function heard(o){if(!o||o.v!==1||typeof o.id!='string'||!okPins(o.me)||!Number.isInteger(o.g)||!Number.isInteger(o.a))return;const now=Date.now();
- if(N.role=='h'){if(N.to&&o.id!=N.to){if(now-N.heard<9000)return;N.on=N.on&&!!G}
-  if(o.bye){if(o.id==N.to)gone();return}
-  const fresh=N.to!=o.id;N.to=o.id;if(fresh){keep();N.send()}}
- else{if(o.bye){if(o.to==N.id)gone();return}if(!okList(o.list))return;
-  if(o.to&&o.to!=N.id){if(!N.on)lobS('בחדר הזה כבר משחקים שניים. בקשו קישור חדש.',1);return}
-  if(!o.to)return void N.send();
-  if(o.g>N.g){N.g=o.g;N.a=0;N.list=o.list;N.me=okPins(o.gp)&&o.gp?o.gp:[];N.on=false;keep()}else if(!N.list)N.list=o.list}
- // relays may deliver out of order: never let an opponent's pins shrink within one game
- if(N.op&&N.op.id==o.id&&o.g<N.op.g)return;
- if(N.op&&N.op.g==o.g){if(N.op.me.length>o.me.length)o.me=N.op.me;if(N.op.id==o.id)o.a=Math.max(o.a,N.op.a)}
- N.op=o;N.heard=now;
- if(!N.on){N.on=true;N.send();start('net');return}
- if(G&&G.mode=='net'){if(G.over)netEnd();else netCheck()}rematch();status()}
-const opPin=i=>N.op&&N.op.g==N.g?N.op.me[i]:undefined;
-function score5(p,q){if(!q)return{pin:null,d:null,bull:false};const w=[wx(q[0]),wy(q[1])],[d,bull]=gap(p,w);return{pin:w,d,bull}}
-function settle(i){const p=G.list[i],a=score5(p,N.me[i]),b=score5(p,opPin(i)),x=a.d??1e9,y=b.d??1e9,w=x<y?0:y<x?1:-1;a.w=N.role=='g'?1:0;b.w=1-a.w;if(w>=0)G.wins[w]++;if(a.bull){S.found[p.n]=1;save()}const e={p,a,b,w,marks:[a,b].filter(m=>m.pin)};G.log.push(e);return e}
-function netReplay(){for(let i=0;i<5;i++)if(N.me[i]!==undefined&&opPin(i)!==undefined)settle(i);else break}
-function netLock(){if(!G||G.shown||G.over||G.wait)return;const n=G.log.length;if(N.me[n]===undefined){N.me[n]=G.pin?[+ux(G.pin[0]).toFixed(5),+uy(G.pin[1]).toFixed(5)]:0;keep();N.send()}netCheck()}
-function netCheck(){if(!G||G.shown||G.over||G.gone)return;const n=G.log.length,mine=N.me[n]!==undefined,his=opPin(n)!==undefined;
- if(!mine){if(his&&!G.hurry){G.hurry=performance.now();$('tbar').hidden=false;$('hint').hidden=false;$('hint').textContent='היריב נעץ! יש לכם '+HURRY+' שניות';tone(660,0,.12)}return}
- if(!his){if(!G.wait){G.wait=true;if(N.me[n]&&!G.pin)G.pin=[wx(N.me[n][0]),wy(N.me[n][1])];sheet();$('tbar').hidden=$('hint').hidden=true;$('rk').textContent='ננעץ';$('rv').textContent='מחכים ליריב';$('rd').textContent='התוצאה תיחשף כששניכם תנעצו.';$('rd').hidden=false;$('rf').textContent='';$('next').hidden=true;dirty=true}return}
- G.wait=false;const e=settle(n);G.marks=e.marks;G.shown=true;G.tAt=performance.now();$('tbar').hidden=$('hint').hidden=true;hudNums();sheet();$('next').hidden=false;
- $('rk').textContent=e.w==0?'נקודה!':e.w==1?'ליריב':'תיקו';$('rv').innerHTML='אתם: '+dist(e.a)+', היריב: '+dist(e.b);$('rd').hidden=true;$('rf').textContent=facts(e.p);$('next').textContent=done()?'לסיכום':'הבא';cheer(e.w==0?.8:.1);frameMarks();dirty=true}
-function status(){if(!N)return;const up=N.links.some(l=>l.up),quiet=N.heard&&Date.now()-N.heard>9000;
- if(!$('lob').hidden&&!N.on&&!N.full){if(up)lobS(N.role=='h'?'מחכים שהחבר ייכנס':'מתחברים לחדר, רגע');else if(Date.now()-N.born>9000)lobS('אין חיבור לשרת. בודקים שוב, ודאו שיש אינטרנט',1)}
- if(G&&G.mode=='net'&&!G.over&&!G.gone)$('what').textContent=!up?'אין אינטרנט, מתחברים מחדש':quiet?'היריב לא מחובר, מחכים שיחזור':'דו־קרב אונליין, '+Math.min(5,G.log.length+(G.shown?0:1))+' מתוך 5'}
-function gone(){N.op&&(N.op.left=1);if(!G||G.mode!='net'){return}if(G.over){netEnd();return}G.gone=true;G.wait=true;sheet();$('tbar').hidden=$('hint').hidden=true;$('rk').textContent='זהו';$('rv').textContent='היריב יצא מהמשחק';$('rd').textContent='אפשר לפתוח חדר חדש ולשלוח קישור.';$('rd').hidden=false;$('rf').textContent='';$('next').hidden=false;$('next').textContent='לתפריט'}
-function again(){N.a=N.g+1;keep();N.send();netEnd();rematch()}
-function rematch(){if(N&&N.role=='h'&&G&&G.over&&N.a==N.g+1&&N.op&&N.op.g==N.g&&N.op.a==N.g+1){N.g++;N.a=0;N.list=newList();N.me=[];keep();N.send();start('net')}}
-function netEnd(){const b=$('eR');if(!b||!N)return;const left=N.op&&N.op.left,his=N.op&&N.op.a==N.g+1,mine=N.a==N.g+1;b.disabled=!!(left||mine);b.textContent=left?'היריב יצא':mine?'מחכים ליריב':his?'היריב רוצה קרב חוזר':'קרב חוזר'}
-const lobS=(t,bad)=>{const e=$('lobS');if(e){e.textContent=t;e.className=bad?'bad':'';if(bad&&/שניים/.test(t)&&N)N.full=true}};
-function lobby(join){const e=$('lob');$('home').hidden=$('end').hidden=$('hud').hidden=true;e.hidden=false;
- if(!CANNET){e.innerHTML=`<h2>דו־קרב אונליין</h2><p>המשחק נגד חבר מרחוק עובד באתר של המשחק:</p><div class="row"><a class="cta" href="${SITE}" target="_blank" rel="noopener"><bdi>jageroy.github.io</bdi></a><button class="alt" id="lH">לתפריט</button></div>`;$('lH').onclick=home;return}
- const code=join||String(1e5+Math.random()*9e5|0);connect(code,join&&!sessionHost(join)?'g':'h');const host=N.role=='h',url=SITE+'#r'+code;
- e.innerHTML=`<h2>דו־קרב אונליין</h2><div class="big"><bdi>${code}</bdi></div>`+(host?`<p>שלחו לחבר את הקישור. ברגע שהוא נכנס, המשחק מתחיל לשניכם.</p><div class="row"><button class="cta" id="lS">שליחת הקישור</button><button class="alt" id="lC">העתקה</button></div>`:'<p>חמישה יישובים, שניכם נועצים במקביל. הקרוב יותר לוקח את הנקודה.</p>')+`<p id="lobS" role="status" style="margin-top:16px">מתחברים</p>`+(host?`<form id="lF"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד של חבר" aria-label="קוד חדר"><button class="alt">כניסה</button></form>`:'')+`<button class="alt" id="lH">לתפריט</button>`;
- $('lH').onclick=home;const msg='בוא לדו־קרב ב"איפה זה בארץ": '+url;
- if(host){$('lS').onclick=async()=>{if(navigator.share)try{await navigator.share({text:msg});return}catch(x){if(x.name=='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
-  $('lC').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('lC').textContent='הועתק'}catch(x){$('lC').textContent='ההעתקה נחסמה'}};
-  $('lF').onsubmit=x=>{x.preventDefault();const v=$('lI').value.replace(/\D/g,'');if(v.length==6&&v!=code)lobby(v);else lobS('הקוד הוא 6 ספרות',1)}}
+const cleanNick=t=>String(t??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
+const PCOL=[['#ec4a33','#a31f0f'],['#3d8ff0','#154a94'],['#ffc21a','#a87300'],['#b45be0','#6b2394'],['#1fb58a','#0b6a4f'],['#ff8a3c','#b04a08'],['#f06aa8','#a02460'],['#5f6f7a','#2c383f'],['#86c23c','#4a7414'],['#35c3d6','#0f7484']];
+const keep=()=>{try{N?sessionStorage.setItem('eifoRoom',JSON.stringify({code:N.code,role:N.role,id:N.id,nick:N.nick,vt:N.vt,pin:N.pin,H:N.H})):sessionStorage.removeItem('eifoRoom')}catch(e){}};
+const saved=c=>{try{const o=JSON.parse(sessionStorage.getItem('eifoRoom'));return o&&o.code==c?o:null}catch(e){return null}};
+function connect(code,role,nick,old){if(N)leave();
+ N={code,role,nick,id:Math.random().toString(36).slice(2,10),vt:null,pin:null,R:null,key:'',at:0,born:Date.now(),H:role=='h'?{ph:'lobby',k:0,n:-1,s:0,ps:{},kick:[],cfg:[1,2],list:[],end:0}:null};
+ if(old)Object.assign(N,{id:old.id,vt:old.vt,pin:old.pin,H:old.H});
+ const n=N,base='eifo-zeh-baaretz/v2/'+code+'/';
+ n.links=RELAYS.map(u=>relay(u,base+(role=='h'?'p':'h'),o=>{if(N!=n)return;if(role=='h')take(o);else if(valid(o))apply(o)}));
+ n.send=bye=>{if(role=='h'){const o=roomState(n);if(bye)o.bye=1;const j=JSON.stringify(o);n.links.forEach(l=>l.pub(base+'h',j));if(!bye)apply(o)}
+  else{const j=JSON.stringify({v:2,s:n.sq=Math.max((n.sq||0)+1,Date.now()),id:n.id,nick:n.nick,vt:n.vt,pin:n.pin,bye:bye?1:0});n.links.forEach(l=>l.pub(base+'p',j))}};
+ n.iv=setInterval(()=>{n.send();netStatus()},role=='h'?2000:3000);
+ if(role=='h'){me();n.hv=setInterval(()=>N==n&&hostTick(),200)}
+ try{history.replaceState(null,'','#r'+code)}catch(e){}keep();lobbyFrame();n.send()}
+function leave(){const n=N;N=null;clearInterval(n.iv);clearInterval(n.hv);n.send(1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+// every local change goes through here: the host handles its own like anyone else's
+function me(){if(N.role=='h')take({v:2,s:N.sq=Math.max((N.sq||0)+1,Date.now()),id:N.id,nick:N.nick,vt:N.vt,pin:N.pin,bye:0});else N.send();keep()}
+
+// ----- host side
+function push(){const n=N;if(n.pend)return;n.pend=setTimeout(()=>{n.pend=0;if(N==n){n.send();keep()}},120)}
+function take(o){const H=N.H,now=Date.now();if(!o||o.v!==2||typeof o.id!='string'||o.id.length>12||!/^[a-z0-9]+$/.test(o.id)||!Number.isFinite(o.s)||H.kick.includes(o.id))return;
+ let p=H.ps[o.id];if(p&&o.s<=p.s)return;
+ if(o.bye){if(p&&o.id!=N.id){if(H.ph=='lobby')delete H.ps[o.id];else{p.s=o.s;p.left=1;p.seen=0}push()}return}
+ let nick=cleanNick(o.nick);if(!nick)return;
+ if(!p){const same=x=>Object.values(H.ps).some(q=>q.nick==x);let base=nick,i=2;while(same(nick))nick=base.slice(0,11)+' '+i++;p=H.ps[o.id]={nick,sum:0,c:H.cn=(H.cn??-1)+1};push()}
+ const was=p.on;p.s=o.s;p.seen=now;p.on=1;p.left=0;if(!was)push();
+ if(H.ph=='vote'&&Array.isArray(o.vt)&&o.vt[0]===H.k){const v=[1,2].map(i=>Number.isInteger(o.vt[i])&&o.vt[i]>=0&&o.vt[i]<4?o.vt[i]:-1);if(!p.v||p.v[0]!=v[0]||p.v[1]!=v[1]){p.v=v;push()}}
+ if(H.ph=='play'&&!p.pin&&Array.isArray(o.pin)&&o.pin[0]===H.k&&o.pin[1]===H.n&&Number.isFinite(o.pin[2])&&Number.isFinite(o.pin[3])){p.pin=[o.pin[2],o.pin[3]];push()}}
+const here=()=>Object.values(N.H.ps).filter(p=>p.on);
+function phase(ph,ms){const H=N.H;H.ph=ph;H.end=Date.now()+ms;H.fast=0;push()}
+function hostStart(){const H=N.H;H.k++;H.n=-1;for(const id in H.ps){const p=H.ps[id];if(p.left)delete H.ps[id];else{p.sum=0;p.v=null;p.pin=null;p.r=null}}N.vt=null;phase('vote',VOTE)}
+function hostRound(){const H=N.H;H.n++;for(const p of Object.values(H.ps)){p.pin=null;p.r=null}phase('play',SECS[H.cfg[1]]*1000+600)}
+function hostTick(){const H=N.H,now=Date.now(),mine=H.ps[N.id];if(mine)mine.seen=now;
+ for(const p of Object.values(H.ps))if(p.on&&now-p.seen>11e3){p.on=0;push()}
+ if(H.ph=='vote'){const all=here().every(p=>p.v&&p.v[0]>=0&&p.v[1]>=0);if(all&&!H.fast){H.fast=1;H.end=Math.min(H.end,now+2500);push()}
+  if(now>=H.end){H.cfg=[0,1].map(q=>{const c=[0,0,0,0];for(const p of Object.values(H.ps))if(p.v&&p.v[q]>=0)c[p.v[q]]++;const m=Math.max(...c);return m?pick([0,1,2,3].filter(i=>c[i]==m),1)[0]:q+1});
+   const n=ROUNDS[H.cfg[0]];H.list=Array.from({length:n},(_,i)=>{const a=i/n*170|0;return fresh(a,a+55).i});phase('voted',3600)}}
+ else if(H.ph=='voted'){if(now>=H.end)hostRound()}
+ else if(H.ph=='play'){const a=here();if(a.length&&a.every(p=>p.pin)&&!H.fast){H.fast=1;H.end=Math.min(H.end,now-1100)}
+  if(now>=H.end+1500){const t=P.find(p=>p.i==H.list[H.n]);for(const p of Object.values(H.ps)){if(!p.pin){p.r=null;continue}const[d,b]=gap(t,[wx(p.pin[0]),wy(p.pin[1])]);p.r=[p.pin[0],p.pin[1],+d.toFixed(1),b?1000:Math.round(1000*Math.exp(-(d-1.5)/34)),b?1:0];p.sum+=p.r[3]}phase('reveal',REVEAL)}}
+ else if(H.ph=='reveal'&&now>=H.end){if(H.n+1>=H.list.length)phase('end',0);else hostRound()}}
+function roomState(n){const H=n.H;H.s=Math.max(H.s+1,Date.now());
+ return{v:2,s:H.s,ph:H.ph,k:H.k,n:H.n,of:H.list.length,left:Math.max(0,H.end-Date.now()),cfg:H.cfg,p:H.ph=='play'||H.ph=='reveal'?H.list[H.n]:-1,kick:H.kick,host:n.id,
+  ps:Object.entries(H.ps).map(([id,p])=>[id,p.nick,p.on?1:0,p.sum,p.c,H.ph=='vote'||H.ph=='voted'?p.v||null:H.ph=='play'?(p.pin?1:0):H.ph=='reveal'?p.r||null:null])}}
+
+// ----- everyone's side
+const num=Number.isFinite;
+function valid(o){return o&&o.v===2&&num(o.s)&&['lobby','vote','voted','play','reveal','end'].includes(o.ph)&&num(o.k)&&num(o.n)&&num(o.of)&&num(o.left)&&Array.isArray(o.cfg)&&o.cfg.length==2&&o.cfg.every(i=>i>=0&&i<4)&&Array.isArray(o.kick)&&Array.isArray(o.ps)
+ &&(o.ph!='play'&&o.ph!='reveal'||P.some(p=>p.i===o.p))&&o.ps.every(q=>Array.isArray(q)&&typeof q[0]=='string'&&typeof q[1]=='string'&&num(q[3])&&num(q[4])&&(o.ph!='reveal'||q[5]===null||Array.isArray(q[5])&&q[5].length==5&&q[5].every(num))&&(o.ph!='vote'&&o.ph!='voted'||q[5]===null||Array.isArray(q[5])))}
+function apply(o){const last=N.R;if(last&&o.s<=last.s)return;N.at=Date.now();
+ if(o.bye)return closed('המנהל סגר את הלובי');
+ if(o.kick.includes(N.id)){S.out=N.code;save();return closed('המנהל הוציא אתכם מהלובי')}
+ o.ps.forEach(q=>q[1]=cleanNick(q[1])||'?');N.R=o;N.mine=o.ps.find(q=>q[0]==N.id);
+ const e=performance.now()+o.left,key=[o.ph,o.k,o.n].join(),fresh=key!=N.key;if(fresh||Math.abs(e-N.end)>500)N.end=e;
+ if(fresh){N.key=key;if(o.ph=='vote'&&(!N.vt||N.vt[0]!=o.k))N.vt=[o.k,-1,-1];
+  ({lobby:lobbyFrame,vote:voteFrame,voted:voteFrame,play:playFrame,reveal:revealFrame,end:endFrame})[o.ph]()}
+ if(o.ph=='lobby')lobbyFill();if(o.ph=='vote'||o.ph=='voted')voteFill();if(o.ph=='play')playFill();if(o.ph=='end')endFill();
+ netStatus()}
+const col=c=>PCOL[((c|0)%PCOL.length+PCOL.length)%PCOL.length],dotc=c=>`<i class="pd" style="background:${col(c)[0]}"></i>`;
+function panel(html){G=null;$('home').hidden=$('end').hidden=$('hud').hidden=true;app.classList.remove('play');const e=$('lob');e.hidden=false;e.onclick=null;e.innerHTML=html;e.scrollTop=0;dirty=true;return e}
+function closed(t){leave();panel(`<h2>${t}</h2><p>אפשר לפתוח לובי חדש, או להיכנס עם קוד אחר.</p><div class="row"><button class="cta" id="lN">לובי אחר</button><button class="alt" id="lH">לתפריט</button></div>`);$('lN').onclick=()=>gate();$('lH').onclick=home}
+const lobS=(t,bad)=>{const e=$('lobS');if(e){e.hidden=!t;e.textContent=t;e.className=bad?'bad':''}};
+// nickname first, always
+function gate(code){
+ if(!CANNET){panel(`<h2>אונליין</h2><p>המשחק עם חברים מרחוק עובד באתר של המשחק:</p><div class="row"><a class="cta" href="https://jageroy.github.io/" target="_blank" rel="noopener"><bdi>jageroy.github.io</bdi></a><button class="alt" id="lH">לתפריט</button></div>`);$('lH').onclick=home;return}
+ panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:22px;border-top:2px solid #ffffff3d;padding-top:16px">או כניסה ללובי של חבר</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><button class="alt" id="lH" style="margin-top:18px">לתפריט</button>`);
+ $('lK').value=S.nick||'';$('lH').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()};
+ const nick=()=>{const v=cleanNick($('lK').value);if(!v){lobS('צריך לבחור כינוי לפני שנכנסים',1);$('lK').focus();return}S.nick=v;save();return v};
+ const join=c=>{const v=nick();if(v&&S.out==c)return lobS('המנהל הוציא אתכם מהלובי הזה',1);if(v)connect(c,'g',v)};
+ $('lF').onsubmit=e=>{e.preventDefault();if(code)return join(code);if($('lI').value.trim())return $('lJ').click();const v=nick();if(v)connect(String(1e5+Math.random()*9e5|0),'h',v)};
+ if(!code){$('lO').onclick=e=>{e.preventDefault();const v=nick();if(v)connect(String(1e5+Math.random()*9e5|0),'h',v)};$('lJ').onclick=()=>{const c=$('lI').value.replace(/\D/g,'');if(c.length!=6)return lobS('הקוד הוא 6 ספרות',1);join(c)}}
  fly(fit(geo(ALL)),500)}
-const sessionHost=c=>{try{const o=JSON.parse(sessionStorage.getItem('eifoNet'));return o&&o.code==c&&o.role=='h'}catch(e){return false}};
-const fromHash=()=>{const m=/^#r(\d{6})$/.exec(location.hash);if(m&&!(N&&N.code==m[1]))lobby(m[1])};
+function lobbyFrame(){const host=N.role=='h',url=SITE+'#r'+N.code,msg='בואו לשחק איתי ב"איפה זה בארץ": '+url;N.sig='';
+ panel(`<h2>הלובי</h2><div class="big"><bdi>${N.code}</bdi></div><div class="row"><button class="alt" id="lS">הזמנת חברים</button><button class="alt" id="lC">העתקת קישור</button></div><p id="lobS" role="status" style="margin:14px 0 0">מתחברים</p><ul class="ros" id="lL"></ul>`+(host?'<button class="cta full" id="lG" disabled>מתחילים</button>':'')+`<button class="alt" id="lH" style="margin-top:14px">${host?'סגירת הלובי':'יציאה'}</button>`);
+ $('lH').onclick=home;if(host)$('lG').onclick=hostStart;
+ $('lS').onclick=async()=>{if(navigator.share)try{await navigator.share({text:msg});return}catch(x){if(x.name=='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+ $('lC').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('lC').textContent='הועתק'}catch(x){$('lC').textContent='ההעתקה נחסמה'}};
+ $('lL').onclick=e=>{const b=e.target.closest('.kick');if(!b)return;const id=b.dataset.id;if(N.sure!=id){N.sure=id;lobbyFill();return}N.sure=null;N.H.kick.push(id);delete N.H.ps[id];N.send();keep()};
+ fly(fit(geo(ALL)),400)}
+function lobbyFill(){const o=N.R,host=N.role=='h',sig=JSON.stringify([o.ps.map(q=>q.slice(0,3)),N.sure]);if(sig==N.sig||!$('lL'))return;N.sig=sig;
+ $('lL').innerHTML=o.ps.map(q=>`<li class="${q[2]?'':'off'}">${dotc(q[4])}<b>${esc(q[1])}</b><small>${[q[0]==o.host?'מנהל':'',q[0]==N.id?'אתם':'',q[2]?'':'לא מחובר'].filter(Boolean).join(', ')}</small>${host&&q[0]!=N.id?`<button class="kick ${N.sure==q[0]?'sure':''}" data-id="${esc(q[0])}">${N.sure==q[0]?'להעיף?':'העפה'}</button>`:''}</li>`).join('');
+ if(host){const n=o.ps.filter(q=>q[2]).length;$('lG').disabled=n<2;$('lG').textContent=n<2?'מחכים לעוד שחקן':`מתחילים, ${n} שחקנים`}}
+function voteFrame(){const Q=(q,t,a,f)=>`<div class="vq">${t}</div><div class="vo" data-q="${q}">${a.map((v,i)=>`<button data-i="${i}"><i></i><span><b>${f(v)}</b><b class="ct"></b></span><small></small></button>`).join('')}</div>`;
+ const open=N.R.ph=='vote';panel(`<h2 id="vT"></h2><div class="vb"><i id="vB"></i></div>`+Q(0,'כמה סיבובים?',ROUNDS,v=>v+' סיבובים')+Q(1,'כמה זמן מקסימום לסיבוב?',SECS,v=>v==60?'דקה':v+' שניות')+`<p id="vP" style="margin:14px 0 0"></p>`);
+ N.span=N.R.left||1;if(open)$('lob').onclick=e=>{const b=e.target.closest('.vo button');if(!b||!N||N.R.ph!='vote')return;N.vt[+b.parentNode.dataset.q+1]=+b.dataset.i;tone(520,0,.08);me();voteFill()};else{$('lob').onclick=null;cheer(.8)}}
+function voteFill(){const o=N.R,done=o.ph=='voted',ps=o.ps.map(q=>q[0]==N.id&&!done&&N.vt?[...q.slice(0,5),[N.vt[1],N.vt[2]]]:q),tot=Math.max(1,ps.filter(q=>q[2]).length);
+ for(const q of[0,1])document.querySelectorAll(`.vo[data-q="${q}"] button`).forEach((b,i)=>{const w=ps.filter(x=>x[5]&&x[5][q]===i);b.querySelector('i').style.width=Math.min(100,w.length/tot*100)+'%';b.querySelector('.ct').textContent=w.length||'';b.querySelector('small').textContent=w.map(x=>x[1]).join(', ');b.className=done?(o.cfg[q]==i?'win':'lose'):N.vt&&N.vt[q+1]===i?'my':'';b.disabled=done});
+ $('vT').textContent=done?'ההצבעה נסגרה':'מצביעים על המשחק';const v=ps.filter(x=>x[5]&&x[5][0]>=0&&x[5][1]>=0).length;$('vP').textContent=done?`${ROUNDS[o.cfg[0]]} סיבובים, ${SECS[o.cfg[1]]==60?'דקה':SECS[o.cfg[1]]+' שניות'} לסיבוב. מתחילים!`:`${v} מתוך ${tot} סיימו להצביע. בתיקו מגרילים.`}
+function playFrame(){const o=N.R,p=P.find(q=>q.i===o.p);$('lob').onclick=null;$('lob').hidden=$('end').hidden=$('home').hidden=true;$('hud').hidden=false;$('hud').classList.remove('q');app.classList.add('play');
+ G={mode:'net',st:MD.net,log:[],sum:0,fuel:TANK,wins:[0,0],p,pin:null,marks:[],shown:false,wait:false,two:null,tick:99,col:col(N.mine?N.mine[4]:0)};
+ $('score').hidden=false;$('score2').hidden=$('gauge').hidden=$('opts').hidden=$('res').hidden=$('board').hidden=$('hint').hidden=true;$('score').className='stone';$('score').lastElementChild.textContent='נקודות';
+ $('act').hidden=false;$('ask').hidden=true;$('go').disabled=true;$('go').textContent='לחצו על המפה';$('name').textContent=p.n;$('tbar').hidden=false;swing();fly(fit(geo(ALL)),600);
+ if(N.mine&&N.mine[5]||N.pin&&N.pin[0]==o.k&&N.pin[1]==o.n){if(N.pin&&N.pin[0]==o.k&&N.pin[1]==o.n)G.pin=[wx(N.pin[2]),wy(N.pin[3])];G.wait=true}}
+function playFill(){const o=N.R;if(!G)return;G.sum=N.mine?N.mine[3]:0;hudNums();const a=o.ps.filter(q=>q[2]),c=a.filter(q=>q[5]).length;N.info=`סיבוב ${o.n+1} מתוך ${o.of}, ${c} מתוך ${a.length} נעצו`;if(G.wait)waitSheet(a.length-c)}
+function waitSheet(n){if($('res').hidden)sheet();$('rk').textContent=G.pin?'ננעץ':'נגמר הזמן';$('rv').textContent=n>0?(n==1?'מחכים לעוד אחד':'מחכים לעוד '+n):'חושפים';$('rd').textContent='כל הנעצים ייחשפו יחד.';$('rd').hidden=false;$('rf').textContent='';$('next').hidden=true}
+function netLock(){if(!G||G.shown||G.wait||!N||N.R.ph!='play')return;G.wait=true;if(G.pin){N.pin=[N.R.k,N.R.n,+ux(G.pin[0]).toFixed(5),+uy(G.pin[1]).toFixed(5)];me()}waitSheet(N.R.ps.filter(q=>q[2]&&!q[5]&&q[0]!=N.id).length);dirty=true}
+const ranked=o=>[...o.ps].sort((a,b)=>b[3]-a[3]);
+const line=(q,i,c,x)=>`<li class="${c} ${q[0]==N.id?'me':''}"><span>${i+1}</span>${dotc(q[4])}<b>${esc(q[1])}</b><span>${x}</span><b>${nf(q[3])}</b></li>`;
+function revealFrame(){const o=N.R,p=P.find(q=>q.i===o.p);if(!G)playFrame();G.p=p;G.shown=true;G.wait=false;G.pin=null;G.tAt=performance.now();G.sum=N.mine?N.mine[3]:0;hudNums();
+ const r=o.ps.filter(q=>q[5]),many=r.length>8,best=Math.min(...r.map(q=>q[5][2]));
+ G.marks=r.map(q=>({pin:[wx(q[5][0]),wy(q[5][1])],c:col(q[4]),me:q[0]==N.id,dot:many&&q[0]!=N.id,nick:!many||q[0]==N.id||q[5][2]==best?q[1]:''})).sort((a,b)=>a.me-b.me);
+ const m=N.mine&&N.mine[5];if(m&&m[4]){S.found[p.n]=1;save()}
+ $('act').hidden=$('res').hidden=$('tbar').hidden=$('hint').hidden=true;$('name').textContent=p.n;N.info=`סיבוב ${o.n+1} מתוך ${o.of}`;
+ const b=$('board');b.hidden=false;b.classList.remove('up');void b.offsetWidth;b.classList.add('up');
+ b.innerHTML=`<h2>${m?(m[4]?'בול!':`סטייה של <bdi>${kmt(m[2])}</bdi> ק״מ`):'לא נעצתם'}${m?`, <bdi>+${m[3]}</bdi>`:''}</h2><p>${facts(p)}</p><ol class="rk">${ranked(o).map((q,i)=>line(q,i,'',q[5]?(q[5][4]?'בול':`<bdi>${kmt(q[5][2])}</bdi> ק״מ`):'לא נעץ')).join('')}</ol><div class="bf"><span id="bt"></span>${N.role=='h'?`<button class="cta" id="bN">${o.n+1>=o.of?'לתוצאות':'הבא'}</button>`:''}</div>`;
+ if($('bN'))$('bN').onclick=()=>{N.H.end=0;hostTick()};
+ cheer(m?(m[4]?1:m[3]/1000):0);
+ const X=[p.x,...G.marks.map(q=>q.pin[0])],Y=[p.y,...G.marks.map(q=>q.pin[1])],a=Math.min(...X),z=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y),g0=Math.max(90,(z-a)*.15);fly(fit([a-g0,c-g0,z+g0,d+g0],W<=640?[130,24,H*.47,24]:[130,390,50,90]),900);dirty=true}
+function endFrame(){const o=N.R;G=null;$('hud').hidden=$('lob').hidden=$('home').hidden=true;app.classList.remove('play');const R=ranked(o),w=R.filter(q=>q[3]==R[0][3]),i=R.findIndex(q=>q[0]==N.id),e=$('end');N.sig='';
+ e.innerHTML=`<h2>${w.length>1?'תיקו בצמרת':w[0][0]==N.id?'ניצחתם!':esc(w[0][1])+' במקום הראשון'}</h2><div class="big">${nf(N.mine?N.mine[3]:0)}</div><p>${i>=0?`הניקוד שלכם, מקום ${i+1} מתוך ${R.length}`:''}</p><ol style="max-height:40vh;overflow:auto">${R.map((q,j)=>line(q,j,'net','')).join('')}</ol><div class="row">${N.role=='h'?'<button class="cta" id="eL">חזרה ללובי</button>':'<b>המנהל יחזיר את כולם ללובי</b>'}<button class="alt" id="eH">${N.role=='h'?'סגירת הלובי':'יציאה'}</button></div>`;e.hidden=false;e.scrollTop=0;
+ if($('eL'))$('eL').onclick=()=>{const H=N.H;for(const id in H.ps)if(H.ps[id].left)delete H.ps[id];phase('lobby',0)};$('eH').onclick=home;
+ [523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3));fly(fit(geo(ALL)),700)}
+function endFill(){}
+function netStatus(){if(!N)return;const up=N.links.some(l=>l.up),quiet=N.role=='g'&&N.at&&Date.now()-N.at>9000,old=Date.now()-N.born>10000;
+ const bad=!up&&(old||N.at)?'אין חיבור לשרת, מנסים שוב':quiet?'המנהל לא מחובר, מחכים שיחזור':N.role=='g'&&!N.at&&old?'לא נמצא לובי עם הקוד הזה. בדקו עם המנהל שהוא פתוח':'';
+ if($('lob').hidden){if(G&&G.mode=='net')$('what').textContent=bad||N.info||''}
+ else if(bad&&$('vP'))$('vP').textContent=bad;
+ else if(!N.R||N.R.ph=='lobby')lobS(bad||(!up||N.role=='g'&&!N.mine?'מתחברים':N.role=='h'?'שלחו את הקישור, ומתחילים כשכולם כאן':'מחכים שהמנהל יתחיל'),!!bad)}
+function netFrame(t){const o=N.R;if(!o)return;const left=Math.max(0,N.end-t)/1000;
+ if((o.ph=='vote'||o.ph=='voted')&&$('vB'))$('vB').style.transform=`scaleX(${o.ph=='voted'?0:Math.min(1,left*1000/VOTE)})`;
+ if(o.ph=='reveal'&&$('bt')){const s=Math.ceil(left);if(s!=N.bt){N.bt=s;$('bt').textContent=(o.n+1>=o.of?'התוצאות':'הסיבוב הבא')+' בעוד '+s+' שנ׳'}}
+ if(o.ph=='play'&&G&&G.mode=='net'&&!G.shown){const T=SECS[o.cfg[1]],l=Math.min(1,left/T),s=Math.ceil(left),b=$('tbar').firstChild;b.style.transform=`scaleX(${l})`;b.style.background=l<.3?'#ff6a4d':'';if(!G.wait&&s<=5&&s<G.tick){G.tick=s;if(s>0)tone(880,0,.07,'square',.05)}if(left<=0&&!G.wait)netLock()}}
+const fromHash=()=>{const m=/^#r(\d{6})$/.exec(location.hash);if(!m||N&&N.code==m[1])return;const o=saved(m[1]);o?connect(o.code,o.role,o.nick,o):gate(m[1])};
 addEventListener('hashchange',fromHash);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N){N.links.forEach(l=>l.wake());N.send()}});
 addEventListener('online',()=>N&&N.links.forEach(l=>l.wake()));
@@ -456,7 +540,7 @@ function frame(t){
  if(Vt){const q=Math.min(1,Math.max(0,(t-Vt.t)/Vt.ms)),e=q<.5?4*q**3:1-(-2*q+2)**3/2,a=Vt.a,b=Vt.b,lk=Math.log(a.k)+(Math.log(b.k)-Math.log(a.k))*e;V.k=Math.exp(lk);const m=Math.abs(b.k/a.k-1)<.02?e:(1/a.k-1/V.k)/(1/a.k-1/b.k);V.x=a.x+(b.x-a.x)*m;V.y=a.y+(b.y-a.y)*m;dirty=true;if(q>=1){V={...b};Vt=null}}
  else if(vel){V.x-=vel[0]*16/V.k;V.y-=vel[1]*16/V.k;clampV(V);vel=[vel[0]*.92,vel[1]*.92];if(Math.hypot(...vel)<.02)vel=null;dirty=true}
  if(G&&G.mode=='blitz'&&!G.over){const dt=Math.min(.25,(t-(G.last||t))/1000);G.last=t;if(t>G.t0||G.log.length){G.left-=dt;const s=Math.ceil(G.left);$('tbar').firstChild.style.transform=`scaleX(${Math.max(0,G.left/BLITZ)})`;$('tbar').firstChild.style.background=G.left<10?'#ff6a4d':'';if(s<=5&&s<G.tick){G.tick=s;if(s>0)tone(880,0,.07,'square',.05)}if(G.left<=0)finish()}}
- if(G&&G.mode=='net'&&G.hurry&&!G.shown&&!G.wait&&!G.over){const l=1-(t-G.hurry)/1000/HURRY,s=Math.ceil(l*HURRY);$('tbar').firstChild.style.transform=`scaleX(${Math.max(0,l)})`;$('tbar').firstChild.style.background=l<.3?'#ff6a4d':'';if(s<=5&&s<G.tick){G.tick=s;if(s>0)tone(880,0,.07,'square',.05)}if(l<=0)netLock()}
+ if(N)netFrame(t);
  if(dirty){dirty=false;draw(t)}
  requestAnimationFrame(frame)}
 // browsers may keep an old copy of the page: if the site has a newer build, load it
