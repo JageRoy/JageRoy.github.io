@@ -96,6 +96,10 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 @keyframes in{from{opacity:0}}@keyframes slam{from{opacity:0;transform:scale(3.4)}}@keyframes wv{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(16)}}@keyframes fl{0%{opacity:.75}100%{opacity:0}}
 @keyframes quake{20%{transform:translate(-11px,7px) rotate(-1deg)}40%{transform:translate(10px,-8px) rotate(1deg)}60%{transform:translate(-7px,-5px)}80%{transform:translate(5px,4px)}}
 #intro .eye{animation:eye .9s 2.6s infinite alternate}@keyframes eye{from{opacity:.35}to{opacity:1}}#intro .ray{transform-origin:100px 100px;animation:ray 14s linear infinite}@keyframes ray{to{transform:rotate(360deg)}}
+.vx{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:10px;background:#ffffff1f;text-align:start;font-weight:700}.vx svg{flex:none;width:26px;height:26px}.vx small{display:block;font-weight:400;font-size:13px;color:#e3f3ec}.vx.off{background:#d3321d}
+.ros .hr{flex:none;width:40px;min-height:40px;border-radius:8px;display:grid;place-items:center}.ros .hr svg{width:22px;height:22px}.ros .hr.x{background:#d3321d}
+.pd.talk{box-shadow:0 0 0 4px #7dffb0}#bMic.off{background:#d3321d;color:#fff}#bMic.talk{box-shadow:0 0 0 4px #7dffb0,0 3px 0 #0f4654}
+#spk{display:flex;flex-direction:column;gap:5px;align-items:flex-start;pointer-events:none}#spk span{background:#103f4be6;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
 .lab{display:block;text-align:start;font-weight:700;margin:12px 0 5px}
 #lob .full{width:100%;margin-top:14px}
@@ -105,7 +109,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 .vo i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:#ffe27a;transition:width .3s}.vo button>span{position:relative;display:flex;justify-content:space-between;gap:8px;font:400 18px/1.2 "Secular One",Arial,sans-serif}.vo small{position:relative;display:block;font-size:13px;line-height:1.25;height:1.3em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#3c564f}
 .vo .my{border-color:#d3321d}.vo .win{background:#ffc917;border-color:#fff;outline:3px solid #ffc917}.vo .win i{background:#ffc917}.vo .lose{opacity:.45}
 .vb{height:7px;border-radius:9px;background:#ffffff38;margin:10px 0;overflow:hidden}.vb i{display:block;height:100%;background:var(--yel);transform-origin:right}
-#board{position:absolute;top:calc(var(--t) + 122px);right:var(--r);width:min(350px,calc(100% - 32px));max-height:calc(100% - 160px - var(--t));padding:14px 16px;display:flex;flex-direction:column}
+#board{position:absolute;top:calc(var(--t) + 176px);right:var(--r);width:min(350px,calc(100% - 32px));max-height:calc(100% - 214px - var(--t));padding:14px 16px;display:flex;flex-direction:column}
 #board h2{font-size:24px}#board p{margin:4px 0 8px;font-size:14px}.rk{list-style:none;margin:0;padding:0;overflow:auto;min-height:0}
 .rk li,#end li.net{display:grid;grid-template-columns:22px 14px 1fr auto 62px;gap:8px;align-items:center;min-height:36px;border-top:2px solid #ffffff3d;font-size:15px}.rk li>b:nth-of-type(1),#end li.net>b:nth-of-type(1){text-align:start;overflow-wrap:anywhere;line-height:1.15}.rk li>b:last-child,#end li.net>b:last-child{text-align:end;color:#ffd640}.rk .me,#end .net.me{background:#ffffff24}
 #board .bf{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px}#board .bf .cta{padding:8px 18px;font-size:18px}
@@ -154,7 +158,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 </section>
 <section id="hud" hidden>
  <div class="gantry"><div class="sign" id="plate"><div id="what"></div><h2 id="name" aria-live="polite"></h2><div id="hint" hidden></div><div id="tbar" hidden><i></i></div></div></div>
- <div class="corner rt"><button class="ic" id="bHome" aria-label="חזרה לתפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="ic" id="bMute" aria-label="צליל"></button></div>
+ <div class="corner rt"><button class="ic" id="bHome" aria-label="חזרה לתפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="ic" id="bMute" aria-label="צליל"></button><button class="ic" id="bMic" aria-label="מיקרופון" hidden></button><div id="spk"></div></div>
  <div class="corner lt"><div class="stone" id="score"><b>0</b><span>נקודות</span></div><div class="stone p1" id="score2" hidden><b>0</b>כחול</div><div id="gauge" hidden><svg viewBox="0 0 100 58"><path d="M12 50A38 38 0 0 1 88 50" fill="none" stroke="#e9eef0" stroke-width="5"/><path d="M12 50A38 38 0 0 1 21 25" fill="none" stroke="#ef4a32" stroke-width="5"/><g id="needle"><path d="M48 50L50 17L52 50Z" fill="#ff6a3c"/></g><circle cx="50" cy="50" r="6" fill="#e9eef0"/></svg><span id="fuel"></span></div></div>
  <div class="zoom"><button class="ic" id="zi" aria-label="התקרבות"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="zo" aria-label="התרחקות"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></button></div>
  <div class="act" id="act"><button class="cta" id="go" disabled>לחצו על המפה</button><button id="ask">רמז<small>פחות רבע מהניקוד</small></button></div>
@@ -348,7 +352,7 @@ const pick=(pool,n)=>{pool=[...pool];const o=[];while(o.length<n&&pool.length)o.
 const fresh=(a,b)=>{const q=P.slice(a,Math.min(b,P.length)),f=q.filter(p=>!recent.includes(p.n)),p=pick(f.length?f:q,1)[0];recent=[p.n,...recent].slice(0,40);return p};
 const PLR=['אדום','כחול'];
 const badge=m=>`<svg class="sh" viewBox="0 0 42 40"><path d="M3 6Q13 6 21 2Q29 6 39 6V25Q39 34 21 38Q3 34 3 25Z" fill="${m.c}" stroke="#fff" stroke-width="2.200"/>${m.i}</svg>`;
-function home(){G=null;$('hud').hidden=$('end').hidden=true;$('home').hidden=false;$('lob').hidden=true;app.classList.remove('play');unbrowse();if(N)leave();$('req').hidden=true;introOut();hush();app.classList.remove('dm');
+function home(){G=null;$('hud').hidden=$('end').hidden=true;$('home').hidden=false;$('lob').hidden=true;app.classList.remove('play');unbrowse();if(N)leave();$('req').hidden=true;$('bMic').hidden=true;$('spk').innerHTML='';introOut();hush();app.classList.remove('dm');
  $('stages').innerHTML=MODES.map(m=>`<button class="st" data-m="${m.m}">${badge(m)}<span><b>${m.n}</b><small>${m.d}</small></span>${m.k&&S[m.k]?`<em><b>${nf(S[m.k])}</b>שיא</em>`:'<em></em>'}</button>`).join('');
  const n=P.filter(p=>S.found[p.n]).length;$('mineTxt').textContent=n?`${n} מתוך ${P.length} יישובים כבר על המפה שלכם`:`כל יישוב שתנעצו בול יופיע כאן על המפה, מתוך ${P.length}`;$('mineBar').style.width=n/P.length*100+'%';
  fly(fit(geo(ALL)),700)}
@@ -443,7 +447,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='8',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='9',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300;
 let N=null;const PUB='eifo-zeh-baaretz/v2-public/',rid=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
@@ -467,14 +471,14 @@ const saved=c=>{try{const o=JSON.parse(sessionStorage.getItem('eifoRoom'));retur
 function connect(code,role,nick,old){unbrowse();if(N)leave();
  N={code,role,nick,id:Math.random().toString(36).slice(2,10),vt:null,pin:null,R:null,key:'',at:0,born:Date.now(),H:role=='h'?{ph:'lobby',k:0,n:-1,s:0,ps:{},kick:[],cfg:[1,2],list:[],end:0,md:'pts',rd:-1,tn:0,rw:null,pub:rid()+rid(),req:{},ok:{},no:{}}:null};
  if(old)Object.assign(N,{id:old.id,vt:old.vt,pin:old.pin,H:old.H&&{...N.H,...old.H}});
- const n=N,base='eifo-zeh-baaretz/v2/'+code+'/',subs=role=='h'?[base+'p',PUB+'req/'+n.H.pub]:[base+'h'];
- n.links=RELAYS.map(u=>relay(u,subs,(o,t)=>{if(N!=n)return;if(role=='h')t.startsWith(PUB)?takeReq(o):take(o);else if(valid(o))apply(o)}));
+ const n=N,base='eifo-zeh-baaretz/v2/'+code+'/',subs=role=='h'?[base+'p',PUB+'req/'+n.H.pub]:[base+'h'];n.vb=base+'v/';n.vs={};subs.push(n.vb+'all',n.vb+n.id);
+ n.links=RELAYS.map(u=>relay(u,subs,(o,t)=>{if(N!=n)return;if(t.startsWith(n.vb))return void onVoice(o);if(role=='h')t.startsWith(PUB)?takeReq(o):take(o);else if(valid(o))apply(o)}));
  n.send=bye=>{if(role=='h'){const o=roomState(n);if(bye)o.bye=1;const j=JSON.stringify(o);n.links.forEach(l=>l.pub(base+'h',j));advert(n,bye);if(!bye)apply(o)}
   else{const j=JSON.stringify({v:2,s:n.sq=Math.max((n.sq||0)+1,Date.now()),id:n.id,nick:n.nick,vt:n.vt,pin:n.pin,bye:bye?1:0});n.links.forEach(l=>l.pub(base+'p',j))}};
  n.iv=setInterval(()=>{n.send();netStatus()},role=='h'?2000:3000);
  if(role=='h'){me();n.hv=setInterval(()=>N==n&&hostTick(),200)}
- try{history.replaceState(null,'','#r'+code)}catch(e){}keep();lobbyFrame();n.send()}
-function leave(){const n=N;N=null;clearInterval(n.iv);clearInterval(n.hv);n.send(1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ try{history.replaceState(null,'','#r'+code)}catch(e){}keep();lobbyFrame();n.send();voiceJoin()}
+function leave(){voiceEnd();const n=N;N=null;clearInterval(n.iv);clearInterval(n.hv);n.send(1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 // every local change goes through here: the host handles its own like anyone else's
 function me(){if(N.role=='h')take({v:2,s:N.sq=Math.max((N.sq||0)+1,Date.now()),id:N.id,nick:N.nick,vt:N.vt,pin:N.pin,bye:0});else N.send();keep()}
 
@@ -555,7 +559,7 @@ function apply(o){const last=N.R;if(last&&o.s<=last.s)return;N.at=Date.now();
  const e=performance.now()+o.left,key=[o.ph,o.k,o.n].join(),fresh=key!=N.key;if(fresh||Math.abs(e-N.end)>500)N.end=e;
  if(fresh){N.key=key;app.classList.toggle('dm',o.md=='dm'&&['intro','play','reveal','end'].includes(o.ph));if(o.ph!='intro')introOut();if(o.ph=='vote'&&(!N.vt||N.vt[0]!=o.k))N.vt=[o.k,-1,-1];
   ({lobby:lobbyFrame,vote:voteFrame,voted:voteFrame,intro:introFrame,play:playFrame,reveal:revealFrame,end:endFrame})[o.ph]()}
- if(o.ph=='lobby')lobbyFill();if(o.ph=='vote'||o.ph=='voted')voteFill();if(o.ph=='play')playFill();if(o.ph=='end')endFill();
+ voicePeers();if(o.ph=='lobby')lobbyFill();if(o.ph=='vote'||o.ph=='voted')voteFill();if(o.ph=='play')playFill();if(o.ph=='end')endFill();
  netStatus()}
 const col=c=>PCOL[((c|0)%PCOL.length+PCOL.length)%PCOL.length],dotc=c=>`<i class="pd" style="background:${col(c)[0]}"></i>`;
 function panel(html){unbrowse();if(!N||N.R&&N.R.ph!='intro')introOut();if(!N)app.classList.remove('dm');G=null;$('home').hidden=$('end').hidden=$('hud').hidden=true;app.classList.remove('play');const e=$('lob');e.hidden=false;e.onclick=null;e.innerHTML=html;e.scrollTop=0;dirty=true;return e}
@@ -564,7 +568,7 @@ const lobS=(t,bad)=>{const e=$('lobS');if(e){e.hidden=!t;e.textContent=t;e.class
 // nickname first, always
 function gate(code){
  if(!CANNET){panel(`<h2>אונליין</h2><p>המשחק עם חברים מרחוק עובד באתר של המשחק:</p><div class="row"><a class="cta" href="https://jageroy.github.io/" target="_blank" rel="noopener"><bdi>jageroy.github.io</bdi></a><button class="alt" id="lH">לתפריט</button></div>`);$('lH').onclick=home;return}
- panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><button class="alt" id="lH" style="margin-top:18px">לתפריט</button>`);
+ panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><p style="font-size:14px;margin:16px 0 0">בכניסה ללובי נפתחת שיחה קולית עם כל מי שבפנים. אפשר להשתיק את עצמכם בכל רגע.</p><button class="alt" id="lH" style="margin-top:14px">לתפריט</button>`);
  $('lK').value=S.nick||'';$('lH').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()};
  const nick=()=>{const v=cleanNick($('lK').value);if(!v){lobS('צריך לבחור כינוי לפני שנכנסים',1);$('lK').focus();return}S.nick=v;save();return v};
  const join=c=>{const v=nick();if(v&&S.out==c)return lobS('המנהל הוציא אתכם מהלובי הזה',1);if(v)connect(c,'g',v)};
@@ -583,14 +587,14 @@ function introFrame(){const o=N.R,dm=o.md=='dm',e=$('intro');clearTimeout(introT
  e.className=dm?'d':'';e.innerHTML=`<div class="wv"></div><div class="all">${LOGO[o.md]}<h2>${MODE[o.md].n}</h2><p>${dm?'בכל נעיצה הכי רחוק נפסל. האחרון שנשאר לוקח את הסיבוב.':'כמה שיותר קרוב, יותר נקודות. מי שצובר הכי הרבה מנצח.'}</p></div><div class="sh1"></div>`;e.hidden=false;
  anthem(dm,(INTRO-o.left)/1000);fly(fit(geo(ALL)),600)}
 function lobbyFrame(){const host=N.role=='h',url=SITE+'#r'+N.code,msg='בואו לשחק איתי ב"איפה זה בארץ": '+url;N.sig='';
- panel(`<h2>הלובי</h2><div class="big"><bdi>${N.code}</bdi></div><div class="row"><button class="alt" id="lS">הזמנת חברים</button><button class="alt" id="lC">העתקת קישור</button></div><p id="lobS" role="status" style="margin:14px 0 0">מתחברים</p><div id="lQ" hidden></div><ul class="ros" id="lL"></ul>`+modeCards(host)+(host?'<button class="tog" id="lP" role="switch"><i></i><span>הלובי מופיע ברשימה הפתוחה</span></button>':'')+(host?'<button class="cta full" id="lG" disabled>מתחילים</button>':'')+`<button class="alt" id="lH" style="margin-top:14px">${host?'סגירת הלובי':'יציאה'}</button>`);
- $('lH').onclick=home;if(host){$('lM').onclick=e=>{const b=e.target.closest('button');if(!b)return;N.H.md=b.dataset.m;tone(N.H.md=='dm'?110:523,0,.2);N.send();keep()};$('lG').onclick=hostStart;$('lQ').onclick=reqClick;const sw=()=>$('lP').setAttribute('aria-checked',!N.H.hid);sw();$('lP').onclick=()=>{const H=N.H;H.hid=!H.hid;if(H.hid){H.req={};advert(N,1)}else advert(N);sw();keep();reqFill()};reqFill()}
+ panel(`<h2>הלובי</h2><div class="big"><bdi>${N.code}</bdi></div><div class="row"><button class="alt" id="lS">הזמנת חברים</button><button class="alt" id="lC">העתקת קישור</button></div><p id="lobS" role="status" style="margin:14px 0 0">מתחברים</p><div id="lQ" hidden></div><button class="vx" id="lV"></button><ul class="ros" id="lL"></ul>`+modeCards(host)+(host?'<button class="tog" id="lP" role="switch"><i></i><span>הלובי מופיע ברשימה הפתוחה</span></button>':'')+(host?'<button class="cta full" id="lG" disabled>מתחילים</button>':'')+`<button class="alt" id="lH" style="margin-top:14px">${host?'סגירת הלובי':'יציאה'}</button>`);
+ $('lH').onclick=home;$('lV').onclick=micTap;voiceUI();if(host){$('lM').onclick=e=>{const b=e.target.closest('button');if(!b)return;N.H.md=b.dataset.m;tone(N.H.md=='dm'?110:523,0,.2);N.send();keep()};$('lG').onclick=hostStart;$('lQ').onclick=reqClick;const sw=()=>$('lP').setAttribute('aria-checked',!N.H.hid);sw();$('lP').onclick=()=>{const H=N.H;H.hid=!H.hid;if(H.hid){H.req={};advert(N,1)}else advert(N);sw();keep();reqFill()};reqFill()}
  $('lS').onclick=async()=>{if(navigator.share)try{await navigator.share({text:msg});return}catch(x){if(x.name=='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
  $('lC').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('lC').textContent='הועתק'}catch(x){$('lC').textContent='ההעתקה נחסמה'}};
- $('lL').onclick=e=>{const b=e.target.closest('.kick');if(!b)return;const id=b.dataset.id;if(N.sure!=id){N.sure=id;lobbyFill();return}N.sure=null;N.H.kick.push(id);delete N.H.ps[id];N.send();keep()};
+ $('lL').onclick=e=>{const v=e.target.closest('.hr');if(v){const i=v.dataset.id;SHH.has(i)?SHH.delete(i):SHH.add(i);const q=X&&X.peers[i];if(q&&q.au)q.au.muted=SHH.has(i);return lobbyFill()}const b=e.target.closest('.kick');if(!b)return;const id=b.dataset.id;if(N.sure!=id){N.sure=id;lobbyFill();return}N.sure=null;N.H.kick.push(id);delete N.H.ps[id];N.send();keep()};
  fly(fit(geo(ALL)),400)}
-function lobbyFill(){const o=N.R,host=N.role=='h';document.querySelectorAll('#lM button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m==o.md));const sig=JSON.stringify([o.ps.map(q=>q.slice(0,3)),N.sure]);if(sig==N.sig||!$('lL'))return;N.sig=sig;
- $('lL').innerHTML=o.ps.map(q=>`<li class="${q[2]?'':'off'}">${dotc(q[4])}<b>${esc(q[1])}</b><small>${[q[0]==o.host?'מנהל':'',q[0]==N.id?'אתם':'',q[2]?'':'לא מחובר'].filter(Boolean).join(', ')}</small>${host&&q[0]!=N.id?`<button class="kick ${N.sure==q[0]?'sure':''}" data-id="${esc(q[0])}">${N.sure==q[0]?'להעיף?':'העפה'}</button>`:''}</li>`).join('');
+function lobbyFill(){const o=N.R,host=N.role=='h';document.querySelectorAll('#lM button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m==o.md));const sig=JSON.stringify([o.ps.map(q=>[...q.slice(0,3),voiceOf(q[0])]),N.sure,[...SHH]]);if(sig==N.sig||!$('lL'))return;N.sig=sig;
+ $('lL').innerHTML=o.ps.map(q=>`<li class="${q[2]?'':'off'}">${dotc(q[4]).replace('class="pd"','class="pd" data-v="'+esc(q[0])+'"')}<b>${esc(q[1])}</b><small>${[q[0]==o.host?'מנהל':'',q[0]==N.id?'אתם':'',q[2]?voiceOf(q[0]):'לא מחובר'].filter(Boolean).join(', ')}</small>${q[0]!=N.id&&N.vs[q[0]]?`<button class="hr ${SHH.has(q[0])?'x':''}" data-id="${esc(q[0])}" aria-label="${SHH.has(q[0])?'ביטול השתקה':'השתקה אצלי'}">${SHH.has(q[0])?SPKX:SPK}</button>`:''}${host&&q[0]!=N.id?`<button class="kick ${N.sure==q[0]?'sure':''}" data-id="${esc(q[0])}">${N.sure==q[0]?'להעיף?':'העפה'}</button>`:''}</li>`).join('');
  if(host){const n=o.ps.filter(q=>q[2]).length;$('lG').disabled=n<2;$('lG').textContent=n<2?'מחכים לעוד שחקן':`מתחילים, ${n} שחקנים`}}
 function voteFrame(){const Q=(q,t,a,f)=>`<div class="vq">${t}</div><div class="vo" data-q="${q}">${a.map((v,i)=>`<button data-i="${i}"><i></i><span><b>${f(v)}</b><b class="ct"></b></span><small></small></button>`).join('')}</div>`;
  const open=N.R.ph=='vote';panel(`<h2 id="vT"></h2><div class="vb"><i id="vB"></i></div>`+Q(0,'כמה סיבובים?',ROUNDS,v=>v+' סיבובים')+Q(1,N.R.md=='dm'?'כמה זמן מקסימום לכל נעיצה?':'כמה זמן מקסימום לסיבוב?',SECS,v=>v==60?'דקה':v+' שניות')+`<p id="vP" style="margin:14px 0 0"></p>`);
@@ -598,7 +602,7 @@ function voteFrame(){const Q=(q,t,a,f)=>`<div class="vq">${t}</div><div class="v
 function voteFill(){const o=N.R,done=o.ph=='voted',ps=o.ps.map(q=>q[0]==N.id&&!done&&N.vt?[...q.slice(0,5),[N.vt[1],N.vt[2]]]:q),tot=Math.max(1,ps.filter(q=>q[2]).length);
  for(const q of[0,1])document.querySelectorAll(`.vo[data-q="${q}"] button`).forEach((b,i)=>{const w=ps.filter(x=>x[5]&&x[5][q]===i);b.querySelector('i').style.width=Math.min(100,w.length/tot*100)+'%';b.querySelector('.ct').textContent=w.length||'';b.querySelector('small').textContent=w.map(x=>x[1]).join(', ');b.className=done?(o.cfg[q]==i?'win':'lose'):N.vt&&N.vt[q+1]===i?'my':'';b.disabled=done});
  $('vT').textContent=done?'ההצבעה נסגרה':'מצביעים על המשחק';const v=ps.filter(x=>x[5]&&x[5][0]>=0&&x[5][1]>=0).length;$('vP').textContent=done?`\u2068${MODE[o.md].n}\u2069, ${ROUNDS[o.cfg[0]]} סיבובים, ${SECS[o.cfg[1]]==60?'דקה':SECS[o.cfg[1]]+' שניות'} ${o.md=='dm'?'לנעיצה':'לסיבוב'}. מתחילים!`:`${v} מתוך ${tot} סיימו להצביע. בתיקו מגרילים.`}
-function playFrame(){const o=N.R,p=P.find(q=>q.i===o.p);$('lob').onclick=null;$('lob').hidden=$('end').hidden=$('home').hidden=true;$('hud').hidden=false;$('hud').classList.remove('q');app.classList.add('play');
+function playFrame(){const o=N.R,p=P.find(q=>q.i===o.p);$('lob').onclick=null;$('lob').hidden=$('end').hidden=$('home').hidden=true;$('hud').hidden=false;$('hud').classList.remove('q');app.classList.add('play');voiceUI();
  G={mode:'net',st:MD.net,log:[],sum:0,fuel:TANK,wins:[0,0],p,pin:null,marks:[],shown:false,wait:false,two:null,tick:99,col:col(N.mine?N.mine[4]:0)};
  $('score').hidden=false;$('score2').hidden=$('gauge').hidden=$('opts').hidden=$('res').hidden=$('board').hidden=$('hint').hidden=true;$('score').className='stone';$('score').lastElementChild.textContent=o.md=='dm'?'ניצחונות':'נקודות';
  $('act').hidden=false;$('ask').hidden=true;$('go').disabled=true;$('go').textContent='לחצו על המפה';$('name').textContent=p.n;$('tbar').hidden=false;swing();fly(fit(geo(ALL)),600);
@@ -642,6 +646,71 @@ const fromHash=()=>{const m=/^#r(\d{6})$/.exec(location.hash);if(!m||N&&N.code==
 addEventListener('hashchange',fromHash);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(N){N.links.forEach(l=>l.wake());N.send()}if(B){B.links.forEach(l=>l.wake());B.tick()}});
 addEventListener('online',()=>N&&N.links.forEach(l=>l.wake()));
+
+// ---------- voice chat
+// Audio flows straight between players (WebRTC, everyone to everyone), so it is limited to the first VMAX
+// players by joining order. The room's relays carry only the call set-up, which holds network addresses, so it
+// is encrypted for its one recipient with a key agreed between the two browsers.
+const VMAX=8,ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}],SHH=new Set();
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',MICX=MIC.replace('</svg>','<path d="M4 3l16 18" stroke-width="2.800"/></svg>');
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 8.500a5 5 0 0 1 0 7"/></svg>',SPKX=SPK.replace('<path d="M17 8.500a5 5 0 0 1 0 7"/>','<path d="M17 9l5 6M22 9l-5 6"/>');
+let X=null;
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const vsend=(to,o)=>{if(N)N.links.forEach(l=>l.pub(N.vb+to,JSON.stringify(o)))};
+const eligible=id=>{const o=N&&N.R;return!!o&&o.ps.filter(q=>q[2]).sort((a,b)=>a[4]-b[4]).slice(0,VMAX).some(q=>q[0]==id)};
+async function voiceJoin(){if(X||!N)return;const x=X={ep:rid(),peers:{},mu:!!S.mic0,stream:null,why:'wait',lv:{}};voiceUI();
+ if(!window.RTCPeerConnection||!window.crypto||!crypto.subtle){x.why='none';return voiceUI()}
+ try{x.kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);x.pk=b64(await crypto.subtle.exportKey('raw',x.kp.publicKey))}catch(e){x.why='none';return voiceUI()}
+ try{const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(X!=x){m.getTracks().forEach(t=>t.stop());return}x.stream=m;x.why='';m.getAudioTracks().forEach(t=>{t.enabled=!x.mu;t.onended=()=>{if(X==x){x.stream=null;x.why='deny';voiceUI()}}});meter(x,'me',m)}
+ catch(e){if(X!=x)return;x.why=e&&e.name=='NotFoundError'?'nomic':'deny'}
+ x.go=true;x.iv=setInterval(()=>voiceTick(x),3000);x.lt=setInterval(()=>levels(x),160);voiceTick(x);voiceUI()}
+function voiceEnd(){const x=X;if(!x)return;vsend('all',{v:2,id:N.id,ep:x.ep,x:1});X=null;clearInterval(x.iv);clearInterval(x.lt);for(const i in x.peers)hang(x.peers[i]);if(x.stream)x.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});SHH.clear()}
+function hang(p){if(p.pc){p.pc.onconnectionstatechange=p.pc.ontrack=null;try{p.pc.close()}catch(e){}p.pc=null}if(p.au){p.au.srcObject=null;p.au=null}if(p.src)try{p.src.disconnect()}catch(e){}if(X)delete X.lv[p.id]}
+function voiceTick(x){if(X!=x||!N)return;const now=Date.now();
+ if(eligible(N.id)||Object.keys(x.peers).length)vsend('all',{v:2,id:N.id,ep:x.ep,pk:x.pk,mu:x.mu||!x.stream?1:0});
+ for(const i in N.vs)if(now-N.vs[i].at>14e3)delete N.vs[i];
+ for(const i in x.peers){const p=x.peers[i],st=p.pc?p.pc.connectionState:'';if(!N.vs[i]&&st!='connected'){hang(p);delete x.peers[i];continue}
+  if(N.id<i){if(!p.pc||st=='failed'||st=='closed'||st!='connected'&&now-p.at>14e3){p.tries=(p.tries||0)+1;offer(x,p)}else if(p.msg&&!p.ok)vsend(i,p.msg)}
+  else if(p.pc&&st!='connected'&&now-p.at>14e3){p.tries=(p.tries||0)+1;p.at=now}}
+ voiceUI()}
+function voicePeers(){if(!X||!N.R)return;for(const i in X.peers)if(!N.R.ps.some(q=>q[0]==i)){hang(X.peers[i]);delete X.peers[i]}for(const i in N.vs)if(!N.R.ps.some(q=>q[0]==i))delete N.vs[i]}
+function onVoice(o){if(!o||o.v!==2||typeof o.id!='string'||o.id==N.id||typeof o.ep!='string'||!N.R||!N.R.ps.some(q=>q[0]==o.id))return;const x=X;
+ if(o.to)return void(x&&x.go&&o.to==x.ep&&signal(x,o).catch(()=>{}));
+ if(o.x){const p=x&&x.peers[o.id];if(p&&p.ep==o.ep){hang(p);delete x.peers[o.id]}delete N.vs[o.id];return voiceUI()}
+ if(typeof o.pk!='string'||o.pk.length>120)return;const isNew=!N.vs[o.id];N.vs[o.id]={at:Date.now(),mu:o.mu?1:0};
+ if(x&&x.go){let p=x.peers[o.id];if(p&&p.ep!=o.ep){hang(p);delete x.peers[o.id];p=null}
+  if(!p&&eligible(N.id)&&eligible(o.id)){p=x.peers[o.id]={id:o.id,ep:o.ep,at:Date.now(),key:null};p.key=(async()=>crypto.subtle.deriveKey({name:'ECDH',public:await crypto.subtle.importKey('raw',un64(o.pk),{name:'ECDH',namedCurve:'P-256'},false,[])},x.kp.privateKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))();p.key.catch(()=>{});
+   if(isNew)voiceTick(x);else if(N.id<o.id)offer(x,p)}}
+ voiceUI()}
+function line2(x,p){hang(p);const pc=p.pc=new RTCPeerConnection({iceServers:ICE});p.at=Date.now();
+ pc.ontrack=e=>{const m=e.streams[0]||new MediaStream([e.track]);if(!p.au){p.au=new Audio();p.au.autoplay=true;p.au.setAttribute('playsinline','')}p.au.srcObject=m;p.au.muted=SHH.has(p.id);p.au.play().catch(()=>{});meter(x,p.id,m,p)};
+ pc.onconnectionstatechange=()=>{if(pc.connectionState=='connected')p.tries=0;voiceUI()};return pc}
+const addMic=(x,pc)=>{if(x.stream)x.stream.getAudioTracks().forEach(t=>pc.addTrack(t,x.stream))};
+const gathered=pc=>new Promise(res=>{if(pc.iceGatheringState=='complete')return res();const t=setTimeout(res,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);res()}})});
+async function seal(x,p,t,sid,sdp){const iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await p.key,TE.encode(sdp));return{v:2,id:N.id,ep:x.ep,to:p.ep,t,sid,iv:b64(iv),d:b64(d)}}
+async function offer(x,p){try{const sid=p.sid=rid();p.ok=false;p.msg=null;const pc=line2(x,p);if(x.stream)addMic(x,pc);else pc.addTransceiver('audio',{direction:'recvonly'});await pc.setLocalDescription(await pc.createOffer());await gathered(pc);if(X!=x||p.sid!=sid)return;const m=await seal(x,p,'o',sid,pc.localDescription.sdp);if(X!=x||p.sid!=sid)return;p.msg=m;vsend(p.id,m)}catch(e){}}
+async function signal(x,o){const p=x.peers[o.id];if(!p||p.ep!=o.ep||typeof o.sid!='string'||typeof o.d!='string'||o.d.length>4e4)return;
+ if(o.t=='o'){if(N.id<o.id)return;if(p.sid==o.sid){if(p.msg)vsend(p.id,p.msg);return}p.sid=o.sid;p.msg=null}else if(o.t!='a'||p.sid!=o.sid||p.ok)return;else p.ok=true;
+ const sdp=TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(o.iv)},await p.key,un64(o.d)));if(X!=x||p.sid!=o.sid)return;
+ if(o.t=='a'){await p.pc.setRemoteDescription({type:'answer',sdp});return}
+ const pc=line2(x,p);await pc.setRemoteDescription({type:'offer',sdp});addMic(x,pc);await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);if(X!=x||p.sid!=o.sid)return;const m=await seal(x,p,'a',o.sid,pc.localDescription.sdp);if(X!=x||p.sid!=o.sid)return;p.msg=m;vsend(p.id,m)}
+// who is talking
+function meter(x,id,stream,p){try{ac=ac||new(window.AudioContext||webkitAudioContext)();const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=512;src.connect(an);if(p)p.src=src;x.lv[id]={an,b:new Uint8Array(512),t:0}}catch(e){}}
+function levels(x){if(X!=x)return;const now=Date.now(),on=[];for(const i in x.lv){const l=x.lv[i];l.an.getByteTimeDomainData(l.b);let m=0;for(const v of l.b)m=Math.max(m,Math.abs(v-128));if(m>9)l.t=now;if(now-l.t<450&&!(i=='me'?x.mu:SHH.has(i)))on.push(i)}
+ const sig=on.join();if(sig==x.on)return;x.on=sig;x.talk=on;talkUI()}
+function talkUI(){const on=X&&X.talk||[],me=N&&N.id;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('talk',on.includes(e.dataset.v==me?'me':e.dataset.v)));$('bMic').classList.toggle('talk',on.includes('me'));
+ $('spk').innerHTML=N&&N.R&&!$('hud').hidden?on.filter(i=>i!='me').slice(0,4).map(i=>{const q=N.R.ps.find(q=>q[0]==i);return q?`<span>${esc(q[1])}</span>`:''}).join(''):''}
+const voiceOf=i=>{if(!X)return'';if(i==N.id)return X.stream?(X.mu?'מושתק':''):'';const v=N.vs[i],p=X.peers[i];return!v?'':p&&p.tries>1&&(!p.pc||p.pc.connectionState!='connected')?'אין חיבור קולי':v.mu?'מושתק':p&&p.pc&&p.pc.connectionState=='connected'?'בשיחה':'מתחבר לשיחה'};
+function voiceUI(){const x=X,b=$('bMic'),e=$('lV');if(!N){b.hidden=true;return}const live=x&&x.stream&&!x.mu,full=x&&x.go&&N.R&&!eligible(N.id)&&!Object.keys(x.peers).length;
+ b.hidden=!x||x.why=='none'||full;b.innerHTML=live?MIC:MICX;b.classList.toggle('off',!live);b.setAttribute('aria-label',live?'השתקת המיקרופון':'הפעלת המיקרופון');
+ if(e){const t=!x||x.why=='none'?['אין שיחה קולית','הדפדפן הזה לא תומך. נסו כרום או ספארי.']:x.why=='wait'?['פותחים שיחה קולית','אשרו גישה למיקרופון כשהדפדפן שואל']:full?['השיחה הקולית מלאה',`עד ${VMAX} משתתפים בשיחה`]:!x.stream?['אתם שומעים, אבל לא נשמעים',x.why=='nomic'?'לא נמצא מיקרופון. לחצו לנסות שוב':'אין אישור למיקרופון. לחצו לנסות שוב']:x.mu?['אתם מושתקים','לחצו כדי לדבר']:['המיקרופון פתוח','לחצו כדי להשתיק את עצמכם'];
+  const h=(live?MIC:MICX)+`<span>${t[0]}<small>${t[1]}</small></span>`;if(e.H!=h){e.H=h;e.innerHTML=h}e.classList.toggle('off',!!(x&&x.stream&&x.mu))}
+ if($('lL')&&N.R&&N.R.ph=='lobby'&&!$('lob').hidden)lobbyFill();talkUI()}
+function micTap(){const x=X;if(!x){voiceJoin();return}if(x.why=='wait'||x.why=='none')return;if(!x.stream){voiceEnd();voiceJoin();return}x.mu=!x.mu;S.mic0=x.mu;save();x.stream.getAudioTracks().forEach(t=>t.enabled=!x.mu);voiceTick(x)}
+$('bMic').onclick=micTap;
+// a browser that blocked playback lets it start on the next touch
+document.addEventListener('pointerdown',()=>{if(X)for(const i in X.peers){const a=X.peers[i].au;if(a&&a.paused)a.play().catch(()=>{})}});
+addEventListener('pagehide',()=>{if(X&&N)vsend('all',{v:2,id:N.id,ep:X.ep,x:1})});
 
 // ---------- loop
 function frame(t){
