@@ -83,7 +83,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 .md{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 2px}.md button{background:#ffffff1f;border:3px solid #ffffff50;border-radius:11px;padding:9px 11px;text-align:start;min-height:84px;display:block}.md b{display:block;font:400 18px/1.15 "Secular One",Arial,sans-serif;margin-bottom:3px}.md small{display:block;font-size:13px;line-height:1.3;color:#e3f3ec}
 .md [aria-checked=true]{background:#fff;color:var(--ink);border-color:#ffc917}.md [aria-checked=true] small{color:#3c564f}.md .d[aria-checked=true]{background:linear-gradient(#7a1510,#350a08);color:#fff;border-color:#ff5a40}.md .d[aria-checked=true] small{color:#ffd0c7}.md [disabled]{cursor:default}
 .dm .sign{background:linear-gradient(#6b1411,#2f0908);box-shadow:0 0 0 4px #2f0908,0 2px 0 5px #170303,0 14px 26px #1a040480}.dm .tag{color:#ffb3a6}
-.rk .gone{opacity:.5}.rk li.fell{background:#d3321d}.rk .fell b:first-of-type{text-decoration:line-through}
+.ace{font-style:normal;font-weight:700;background:#ffd640;color:#1d2411;border-radius:7px;padding:1px 7px;white-space:nowrap}.rk .gone{opacity:.5}.rk li.fell{background:#d3321d}.rk .fell b:first-of-type{text-decoration:line-through}
 #intro{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(circle at 50% 45%,#123b46e8,#04141af7 70%);animation:in .7s both;overflow:hidden;transition:opacity .45s}
 #intro.d{background:radial-gradient(circle at 50% 45%,#3d0806eb,#0a0202fa 65%)}#intro.out{opacity:0}
 #intro svg{width:min(44vh,250px,60vw);overflow:visible;animation:slam .55s 2s cubic-bezier(.3,1.35,.5,1) both}
@@ -457,7 +457,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='15',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='16',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300,PERK=15e3;
 // long games stop on the way, evenly spaced: twice in 10 rounds, three times in 15; whoever leads picks one edge over everyone else for the coming round only
@@ -515,20 +515,22 @@ function take(o){const H=N.H,now=Date.now();if(!o||o.v!==2||typeof o.id!='string
  if(H.ph=='vote'&&Array.isArray(o.vt)&&o.vt[0]===H.k){const v=[1,2].map(i=>Number.isInteger(o.vt[i])&&o.vt[i]>=0&&o.vt[i]<4?o.vt[i]:-1);if(!p.v||p.v[0]!=v[0]||p.v[1]!=v[1]){p.v=v;push()}}
  if(H.ph=='perk'&&o.id==H.ld&&p.pk<0&&Array.isArray(o.pk)&&o.pk[0]===H.k&&o.pk[1]===H.st&&PERKS[o.pk[2]]&&(PERKS[o.pk[2]].k!='curse'||H.ps[o.pk[3]]&&o.pk[3]!=H.ld)){p.pk=o.pk[2];H.tg=PERKS[p.pk].k=='curse'?o.pk[3]:null;push()}
  if(H.ph=='play'&&spying(H)&&(H.md!='dm'||p.al)&&Array.isArray(o.lv)&&o.lv[0]===H.k&&o.lv[1]===H.n&&num(o.lv[2])&&num(o.lv[3])&&(!p.lv||p.lv[0]!=o.lv[2]||p.lv[1]!=o.lv[3])){p.lv=[o.lv[2],o.lv[3]];push()}
- if(H.ph=='play'&&(H.md!='dm'||p.al)&&!p.pin&&Array.isArray(o.pin)&&o.pin[0]===H.k&&o.pin[1]===H.n&&Number.isFinite(o.pin[2])&&Number.isFinite(o.pin[3])){p.pin=[o.pin[2],o.pin[3]];push()}}
+ if(H.ph=='play'&&(H.md!='dm'||p.al)&&!p.pin&&Array.isArray(o.pin)&&o.pin[0]===H.k&&o.pin[1]===H.n&&Number.isFinite(o.pin[2])&&Number.isFinite(o.pin[3])){p.pin=[o.pin[2],o.pin[3]];const a=SECS[H.cfg[1]]*1000+600-(H.end-now),t=o.pin[4];p.tm=num(t)?Math.max(t,a-2500):a;push()}}
 const here=()=>Object.values(N.H.ps).filter(p=>p.on);
 function phase(ph,ms){const H=N.H;H.ph=ph;H.end=Date.now()+ms;H.fast=0;push()}
 function hostStart(){const H=N.H;H.k++;H.n=-1;H.rd=-1;H.tn=0;H.rw=null;H.st=-1;H.list=[];for(const id in H.ps){const p=H.ps[id];if(p.left)delete H.ps[id];else{p.sum=0;p.sv=0;p.pk=-1;p.al=0;p.out=0;p.v=null;p.pin=null;p.r=null}}N.vt=null;phase('vote',VOTE)}
 // points race: one turn a round. deathmatch: a round is a run of turns, each dropping the farthest player, until one is left
 function hostRound(){const H=N.H,dm=H.md=='dm',L=Object.values(H.ps),of=ROUNDS[H.cfg[0]];
  if(!dm||H.rw||H.rd<0){H.rd++;H.tn=0;H.rw=null;if(H.st!==H.rd)for(const p of L)p.pk=-1;for(const p of L)p.al=p.on&&!p.left?1:0;if(dm&&L.filter(p=>p.al).length<2)return phase('end',0)}else H.tn++;
- H.n++;for(const p of L){p.pin=null;p.r=null;p.out=0}const a=Math.min(170,(H.rd/of*150+H.tn*9)|0);H.list[H.n]=fresh(a,a+55).i;for(const p of L)p.lv=null;phase('play',SECS[H.cfg[1]]*1000+600)}
+ H.n++;for(const p of L){p.pin=null;p.r=null;p.out=0;p.f=0}const a=Math.min(170,(H.rd/of*150+H.tn*9)|0);H.list[H.n]=fresh(a,a+55).i;for(const p of L)p.lv=null;phase('play',SECS[H.cfg[1]]*1000+600)}
 function hostNext(){const H=N.H,i=H.rd+1;if((H.md!='dm'||H.rw)&&H.st!==i&&stops(ROUNDS[H.cfg[0]]).includes(i)){H.st=i;H.tg=null;for(const p of Object.values(H.ps))p.pk=-1;const E=Object.entries(H.ps).filter(e=>e[1].on).sort((a,b)=>b[1].sum-a[1].sum||(b[1].sv||0)-(a[1].sv||0)),t=E.filter(e=>e[1].sum==E[0][1].sum&&(e[1].sv||0)==(E[0][1].sv||0));if(t.length){H.ld=pick(t,1)[0][0];return phase('perk',PERK)}}hostRound()}
 function hostReveal(){const H=N.H,dm=H.md=='dm',t=P.find(p=>p.i==H.list[H.n]),A=[];
  for(const[id,p]of Object.entries(H.ps)){p.r=null;if(dm&&!p.al)continue;let d=null;if(p.pin){const q=gap(t,[wx(p.pin[0]),wy(p.pin[1])]);d=q[0];p.r=[p.pin[0],p.pin[1],+d.toFixed(1),q[1]?1000:Math.round(1000*Math.exp(-(d-1.5)/34)),q[1]?1:0];if(!dm)p.sum+=p.r[3]}A.push([id,p,d])}
+ // two or more bullseyes: the first to lock gets 100 more points, or in deathmatch cannot be the one who falls
+ const hit=A.filter(x=>x[1].r&&x[1].r[4]).sort((a,b)=>a[1].tm-b[1].tm),ace=hit.length>1?hit[0]:null;for(const[,p]of A)p.f=0;if(ace){ace[1].f=1;if(!dm){ace[1].r[3]+=100;ace[1].sum+=100}}
  if(!dm)return phase('reveal',REVEAL);
  // whoever did not pin is out; if everyone pinned, the farthest is; if nobody did, one at random
- const no=A.filter(x=>x[2]==null),fall=no.length==A.length?pick(no,1):no.length?no:[A.reduce((a,b)=>b[2]>a[2]?b:a)];
+ const no=A.filter(x=>x[2]==null),fall=no.length==A.length?pick(no,1):no.length?no:[A.filter(x=>x!=ace).reduce((a,b)=>b[2]>a[2]?b:a)];
  for(const[,p]of fall){p.out=1;p.al=0}const left=A.filter(x=>x[1].al);for(const x of left)x[1].sv=(x[1].sv||0)+1;
  if(left.length==1){H.rw=left[0][0];left[0][1].sum++}phase('reveal',H.rw?9500:7500)}
 // ----- the public list of open lobbies
@@ -572,7 +574,7 @@ function hostTick(){const H=N.H,now=Date.now(),mine=H.ps[N.id];if(mine)mine.seen
  else if(H.ph=='perk'){const l=H.ps[H.ld];if((!l||l.pk>=0||!l.on)&&!H.fast){H.fast=1;H.end=Math.min(H.end,now+2600);push()}if(now>=H.end)hostRound()}}
 function roomState(n){const H=n.H;H.s=Math.max(H.s+1,Date.now());
  return{v:2,s:H.s,ph:H.ph,k:H.k,n:H.n,of:ROUNDS[H.cfg[0]],md:H.md,rd:H.rd,tn:H.tn,rw:H.rw,st:H.st,ld:H.ph=='perk'?H.ld:null,tg:H.tg||null,sp:H.ph=='play'&&spying(H)?Object.entries(H.ps).filter(([,p])=>p.pin||p.lv).map(([id,p])=>[id,...(p.pin||p.lv),p.pin?1:0]):null,left:Math.max(0,H.end-Date.now()),cfg:H.cfg,p:H.ph=='play'||H.ph=='reveal'?H.list[H.n]:-1,kick:H.kick,host:n.id,
-  ps:Object.entries(H.ps).map(([id,p])=>[id,p.nick,p.on?1:0,p.sum,p.c,H.ph=='vote'||H.ph=='voted'?p.v||null:H.ph=='play'?(p.pin?1:0):H.ph=='reveal'?p.r||null:null,p.al?1:0,p.out?1:0,p.sv||0,p.pk??-1])}}
+  ps:Object.entries(H.ps).map(([id,p])=>[id,p.nick,p.on?1:0,p.sum,p.c,H.ph=='vote'||H.ph=='voted'?p.v||null:H.ph=='play'?(p.pin?1:0):H.ph=='reveal'?p.r||null:null,p.al?1:0,p.out?1:0,p.sv||0,p.pk??-1,H.ph=='reveal'&&p.f?1:0])}}
 
 // ----- everyone's side
 const num=Number.isFinite;
@@ -653,7 +655,7 @@ function playFrame(){const o=N.R,p=P.find(q=>q.i===o.p),fx=effects(),out=o.md=='
  if(fx.text&&!G.spec){G.fx=fx;$('hint').textContent=fx.text;$('hint').hidden=false}dirty=true}
 function playFill(){const o=N.R,dm=o.md=='dm';if(!G)return;G.sum=N.mine?N.mine[3]:0;hudNums();const a=o.ps.filter(q=>q[2]&&(!dm||q[6])),c=a.filter(q=>q[5]).length;N.info=dm?`סיבוב ${o.rd+1} מתוך ${o.of}, נשארו ${o.ps.filter(q=>q[6]).length}`:`סיבוב ${o.rd+1} מתוך ${o.of}, ${c} מתוך ${a.length} נעצו`;if(G.wait)waitSheet(a.length-c)}
 function waitSheet(n){if($('res').hidden)sheet();$('rk').textContent=G.pin?'ננעץ':'נגמר הזמן';$('rv').textContent=n>0?(n==1?'מחכים לעוד אחד':'מחכים לעוד '+n):'חושפים';$('rd').textContent='כל הנעצים ייחשפו יחד.';$('rd').hidden=false;$('rf').textContent='';$('next').hidden=true;if(G.spec){$('rk').textContent='צופים';$('rv').textContent=n>0?(n==1?'עוד אחד לא נעץ':'עוד '+n+' לא נעצו'):'חושפים';$('rd').textContent='אתם מחוץ לסיבוב הזה, וחוזרים לשחק בסיבוב הבא.'}}
-function netLock(){if(!G||G.shown||G.wait||!N||N.R.ph!='play')return;G.wait=true;if(G.pin){N.pin=[N.R.k,N.R.n,+ux(G.pin[0]).toFixed(5),+uy(G.pin[1]).toFixed(5)];me()}waitSheet(N.R.ps.filter(q=>q[2]&&!q[5]&&q[0]!=N.id&&(N.R.md!='dm'||q[6])).length);dirty=true}
+function netLock(){if(!G||G.shown||G.wait||!N||N.R.ph!='play')return;G.wait=true;if(G.pin){N.pin=[N.R.k,N.R.n,+ux(G.pin[0]).toFixed(5),+uy(G.pin[1]).toFixed(5),Math.max(0,Math.round(SECS[N.R.cfg[1]]*1000+600-(N.end-performance.now())))];me()}waitSheet(N.R.ps.filter(q=>q[2]&&!q[5]&&q[0]!=N.id&&(N.R.md!='dm'||q[6])).length);dirty=true}
 const ranked=o=>[...o.ps].sort((a,b)=>b[3]-a[3]||b[8]-a[8]);
 const line=(q,i,c,x)=>`<li class="${c} ${q[0]==N.id?'me':''}"><span>${i+1}</span>${dotc(q[4])}<b>${esc(q[1])}</b><span>${x}</span><b>${nf(q[3])}</b></li>`;
 function revealFrame(){const o=N.R,p=P.find(q=>q.i===o.p);const dm=o.md=='dm';if(!G)playFrame();FL=1;$('hud').classList.remove('nz');G.p=p;G.shown=true;G.wait=false;G.pin=null;G.tAt=performance.now();G.sum=N.mine?N.mine[3]:0;hudNums();
@@ -662,14 +664,14 @@ function revealFrame(){const o=N.R,p=P.find(q=>q.i===o.p);const dm=o.md=='dm';if
  const m=N.mine&&N.mine[5];if(m&&m[4]){S.found[p.n]=1;save()}
  $('act').hidden=$('res').hidden=$('tbar').hidden=$('hint').hidden=true;$('name').textContent=p.n;N.info=`סיבוב ${o.rd+1} מתוך ${o.of}`+(dm?`, נשארו ${o.ps.filter(q=>q[6]).length}`:'');
  const b=$('board');b.hidden=false;b.classList.remove('up');void b.offsetWidth;b.classList.add('up');
- if(dm)deathBoard(b,o,p);else b.innerHTML=`<h2>${m?(m[4]?'בול!':`סטייה של <bdi>${kmt(m[2])}</bdi> ק״מ`):'לא נעצתם'}${m?`, <bdi>+${m[3]}</bdi>`:''}</h2><p>${facts(p)}</p><ol class="rk">${ranked(o).map((q,i)=>line(q,i,'',q[5]?(q[5][4]?'בול':`<bdi>${kmt(q[5][2])}</bdi> ק״מ`):'לא נעץ')).join('')}</ol><div class="bf"><span id="bt"></span>${N.role=='h'?`<button class="cta" id="bN">${o.rd+1>=o.of?'לתוצאות':'הבא'}</button>`:''}</div>`;
+ if(dm)deathBoard(b,o,p);else b.innerHTML=`<h2>${m?(m[4]?'בול':`סטייה של <bdi>${kmt(m[2])}</bdi> ק״מ`):'לא נעצתם'}${m?`, <bdi>+${m[3]}</bdi>`:''}</h2><p>${N.mine&&N.mine[10]?'הייתם הראשונים לנעול בול, ולכן קיבלתם עוד 100 נקודות. ':''}${facts(p)}</p><ol class="rk">${ranked(o).map((q,i)=>line(q,i,'',q[5]?(q[5][4]?(q[10]?'<em class="ace">בול ראשון <bdi>+100</bdi></em>':'בול'):`<bdi>${kmt(q[5][2])}</bdi> ק״מ`):'לא נעץ')).join('')}</ol><div class="bf"><span id="bt"></span>${N.role=='h'?`<button class="cta" id="bN">${o.rd+1>=o.of?'לתוצאות':'הבא'}</button>`:''}</div>`;
  if($('bN'))$('bN').onclick=()=>{N.H.end=0;hostTick()};
  if(dm){const f=o.ps.find(q=>q[7]);tone(90,0,.9,'sawtooth',.22,34);tone(233,0,.7,'triangle',.12,110);if(o.rw==N.id)cheer(1);G.marks.forEach(k=>{const q=o.ps.find(q=>q[0]==k.id);if(q&&q[7]){k.c=['#4a4f52','#1c1f21'];k.nick=(q[1]+' בחוץ');k.dot=false}})}else cheer(m?(m[4]?1:m[3]/1000):0);
  const X=[p.x,...G.marks.map(q=>q.pin[0])],Y=[p.y,...G.marks.map(q=>q.pin[1])],a=Math.min(...X),z=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y),g0=Math.max(90,(z-a)*.15);fly(fit([a-g0,c-g0,z+g0,d+g0],W<=640?[130,24,H*.47,24]:[130,390,50,90]),900);dirty=true}
 function deathBoard(b,o,p){const me=N.mine,T=o.ps.filter(q=>q[6]||q[7]).sort((a,c)=>a[7]-c[7]||(a[5]?a[5][2]:1e9)-(c[5]?c[5][2]:1e9)),rest=o.ps.filter(q=>!q[6]&&!q[7]),fell=o.ps.filter(q=>q[7]),w=o.rw&&o.ps.find(q=>q[0]==o.rw),last=o.rd+1>=o.of;
  const t=w?(w[0]==N.id?'הסיבוב שלכם!':'הסיבוב של '+esc(w[1])):me&&me[7]?'נפסלתם':me&&me[6]?'שרדתם':'נפסל: '+esc(fell[0]?fell[0][1]:'');
  const f=fell.map(q=>esc(q[1])+(q[5]?`, <bdi>${kmt(q[5][2])}</bdi> ק״מ`:', לא נעץ')).join('. ');
- const row=(q,i,c)=>`<li class="${c} ${q[0]==N.id?'me':''}"><span>${i}</span>${dotc(q[4])}<b>${esc(q[1])}</b><span>${q[5]?(q[5][4]?'בול':`<bdi>${kmt(q[5][2])}</bdi> ק״מ`):q[6]||q[7]?'לא נעץ':'צופה'}</span><b>${q[3]||''}</b></li>`;
+ const row=(q,i,c)=>`<li class="${c} ${q[0]==N.id?'me':''}"><span>${i}</span>${dotc(q[4])}<b>${esc(q[1])}</b><span>${q[5]?(q[5][4]?(q[10]?'<em class="ace">בול ראשון, מוגן</em>':'בול'):`<bdi>${kmt(q[5][2])}</bdi> ק״מ`):q[6]||q[7]?'לא נעץ':'צופה'}</span><b>${q[3]||''}</b></li>`;
  b.innerHTML=`<h2>${t}</h2><p><span class="tag">בחוץ: ${f}</span></p><ol class="rk">${T.map((q,i)=>row(q,i+1,q[7]?'fell':'')).join('')}${rest.map(q=>row(q,'','gone')).join('')}</ol><div class="bf"><span id="bt"></span>${N.role=='h'?`<button class="cta" id="bN">${w?(last?'לתוצאות':'סיבוב הבא'):'הבא'}</button>`:''}</div>`}
 function endFrame(){const o=N.R;G=null;FL=1;$('hud').hidden=$('lob').hidden=$('home').hidden=true;app.classList.remove('play');const R=ranked(o),dm=o.md=='dm',w=R.filter(q=>q[3]==R[0][3]&&(!dm||q[8]==R[0][8])),i=R.findIndex(q=>q[0]==N.id),e=$('end');N.sig='';
  e.innerHTML=`<h2>${w.length>1?'תיקו בצמרת':w[0][0]==N.id?'ניצחתם!':esc(w[0][1])+' במקום הראשון'}</h2><div class="big">${nf(N.mine?N.mine[3]:0)}</div><p>${i>=0?`${dm?'סיבובים שניצחתם':'הניקוד שלכם'}, מקום ${i+1} מתוך ${R.length}`:''}${dm?'. בתיקו קובע מי שרד יותר נעיצות.':''}</p><ol style="max-height:40vh;overflow:auto">${R.map((q,j)=>line(q,j,'net','')).join('')}</ol><div class="row">${N.role=='h'?'<button class="cta" id="eL">חזרה ללובי</button>':'<b>המנהל יחזיר את כולם ללובי</b>'}<button class="alt" id="eH">${N.role=='h'?'סגירת הלובי':'יציאה'}</button></div>`;e.hidden=false;e.scrollTop=0;
