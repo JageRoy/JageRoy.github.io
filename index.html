@@ -457,11 +457,11 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='14',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='15',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300,PERK=15e3;
-// long games stop twice, evenly spaced; whoever leads picks one edge over everyone else for the coming round only
-const stops=n=>n>=10?[Math.round(n/3),Math.round(n*2/3)]:[];
+// long games stop on the way, evenly spaced: twice in 10 rounds, three times in 15; whoever leads picks one edge over everyone else for the coming round only
+const stops=n=>{const k=n>=15?3:n>=10?2:0;return Array.from({length:k},(_,i)=>Math.round(n*(i+1)/(k+1)))};
 const PERKS=[
  {k:'road',n:'בלי כבישים',d:'הכבישים נעלמים לכל השאר',e:'הכבישים ייעלמו לכם',i:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/><path d="M3 5l18 14" stroke="#d3321d" stroke-width="3"/>'},
  {k:'fog',n:'ערפל',d:'השאר רואים רק עיגול קטן',e:'תראו רק עיגול קטן סביב האצבע',i:'<path d="M7 14a4 4 0 0 1 .500-8 5 5 0 0 1 9.500 1 3.500 3.500 0 0 1 0 7zM4 18h12M9 21.500h11"/>'},
@@ -627,10 +627,10 @@ function voteFrame(){const Q=(q,t,a,f)=>`<div class="vq">${t}</div><div class="v
  N.span=N.R.left||1;if(open)$('lob').onclick=e=>{const b=e.target.closest('.vo button');if(!b||!N||N.R.ph!='vote')return;N.vt[+b.parentNode.dataset.q+1]=+b.dataset.i;tone(520,0,.08);me();voteFill()};else{$('lob').onclick=null;cheer(.8)}}
 function voteFill(){const o=N.R,done=o.ph=='voted',ps=o.ps.map(q=>q[0]==N.id&&!done&&N.vt?[...q.slice(0,5),[N.vt[1],N.vt[2]]]:q),tot=Math.max(1,ps.filter(q=>q[2]).length);
  for(const q of[0,1])document.querySelectorAll(`.vo[data-q="${q}"] button`).forEach((b,i)=>{const w=ps.filter(x=>x[5]&&x[5][q]===i);b.querySelector('i').style.width=Math.min(100,w.length/tot*100)+'%';b.querySelector('.ct').textContent=w.length||'';b.querySelector('small').textContent=w.map(x=>x[1]).join(', ');b.className=done?(o.cfg[q]==i?'win':'lose'):N.vt&&N.vt[q+1]===i?'my':'';b.disabled=done});
- $('vT').textContent=done?'ההצבעה נסגרה':'מצביעים על המשחק';const v=ps.filter(x=>x[5]&&x[5][0]>=0&&x[5][1]>=0).length;$('vP').textContent=done?`\u2068${MODE[o.md].n}\u2069, ${ROUNDS[o.cfg[0]]} סיבובים, ${SECS[o.cfg[1]]==60?'דקה':SECS[o.cfg[1]]+' שניות'} ${o.md=='dm'?'לנעיצה':'לסיבוב'}${ROUNDS[o.cfg[0]]>=10?', עם שתי תחנות יתרון':''}. מתחילים!`:`${v} מתוך ${tot} סיימו להצביע. בתיקו מגרילים.`}
+ $('vT').textContent=done?'ההצבעה נסגרה':'מצביעים על המשחק';const v=ps.filter(x=>x[5]&&x[5][0]>=0&&x[5][1]>=0).length;$('vP').textContent=done?`\u2068${MODE[o.md].n}\u2069, ${ROUNDS[o.cfg[0]]} סיבובים, ${SECS[o.cfg[1]]==60?'דקה':SECS[o.cfg[1]]+' שניות'} ${o.md=='dm'?'לנעיצה':'לסיבוב'}${['','','עם שתי תחנות יתרון','עם שלוש תחנות יתרון'][stops(ROUNDS[o.cfg[0]]).length].replace(/^./,', $&')}. מתחילים!`:`${v} מתוך ${tot} סיימו להצביע. בתיקו מגרילים.`}
 const picked=()=>N.pk&&N.pk[0]==N.R.k&&N.pk[1]==N.R.st;
 function perkFrame(){const o=N.R,S2=stops(o.of),lead=o.ld==N.id,l=o.ps.find(q=>q[0]==o.ld);
- panel(`<h2>תחנה ${S2.indexOf(o.st)+1} מתוך 2</h2><p>${lead?`אתם במקום הראשון. בחרו מה יקרה לשאר בסיבוב ${o.st+1}.`:`${esc(l?l[1]:'')} במקום הראשון, ובחירה אחת תקבע לכולם את סיבוב ${o.st+1}.`}</p><div class="vb"><i id="vB"></i></div><div class="pk" id="pK">${PERKS.map((q,i)=>`<button data-i="${i}" ${lead?'':'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${q.i}</svg><span><b>${q.n}</b>${lead?q.d:q.e}</span></button>`).join('')}</div><div id="pT" hidden></div><p id="vP" style="margin:12px 0 0"></p>`);
+ panel(`<h2>תחנה ${S2.indexOf(o.st)+1} מתוך ${S2.length}</h2><p>${lead?`אתם במקום הראשון. בחרו מה יקרה לשאר בסיבוב ${o.st+1}.`:`${esc(l?l[1]:'')} במקום הראשון, ובחירה אחת תקבע לכולם את סיבוב ${o.st+1}.`}</p><div class="vb"><i id="vB"></i></div><div class="pk" id="pK">${PERKS.map((q,i)=>`<button data-i="${i}" ${lead?'':'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${q.i}</svg><span><b>${q.n}</b>${lead?q.d:q.e}</span></button>`).join('')}</div><div id="pT" hidden></div><p id="vP" style="margin:12px 0 0"></p>`);
  tone(523,0,.15);tone(784,.13,.3);
  $('lob').onclick=e=>{if(!lead||!N||N.R.ph!='perk'||picked())return;const b=e.target.closest('#pK button'),t=e.target.closest('[data-t]'),go=(i,to)=>{N.pk=[N.R.k,N.R.st,i,to];tone(620,0,.1);$('pT').hidden=true;$('pK').hidden=false;me();perkFill()};
   if(t)return t.dataset.t?go(PERKS.length-1,t.dataset.t):($('pT').hidden=true,$('pK').hidden=false);if(!b)return;
