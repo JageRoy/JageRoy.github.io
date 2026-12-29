@@ -96,7 +96,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 @keyframes in{from{opacity:0}}@keyframes slam{from{opacity:0;transform:scale(3.4)}}@keyframes wv{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(16)}}@keyframes fl{0%{opacity:.75}100%{opacity:0}}
 @keyframes quake{20%{transform:translate(-11px,7px) rotate(-1deg)}40%{transform:translate(10px,-8px) rotate(1deg)}60%{transform:translate(-7px,-5px)}80%{transform:translate(5px,4px)}}
 #intro .eye{animation:eye .9s 2.6s infinite alternate}@keyframes eye{from{opacity:.35}to{opacity:1}}#intro .ray{transform-origin:100px 100px;animation:ray 14s linear infinite}@keyframes ray{to{transform:rotate(360deg)}}
-.vx{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:10px;background:#ffffff1f;text-align:start;font-weight:700}.vx svg{flex:none;width:26px;height:26px}.vx small{display:block;font-weight:400;font-size:13px;color:#e3f3ec}.vx.off{background:#d3321d}
+.vx{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:10px;background:#ffffff1f;text-align:start;font-weight:700}.vx svg{flex:none;width:26px;height:26px}.vx small{display:block;font-weight:400;font-size:13px;color:#e3f3ec}.vx2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.vx2 .vx{margin:0;line-height:1.25}.vx.on{background:#fff;color:var(--ink)}.vx.on small{color:#3c564f}
 .ros .hr{flex:none;width:40px;min-height:40px;border-radius:8px;display:grid;place-items:center}.ros .hr svg{width:22px;height:22px}.ros .hr.x{background:#d3321d}
 .pd.talk{box-shadow:0 0 0 4px #7dffb0}#bMic.off{background:#d3321d;color:#fff}#bMic.talk{box-shadow:0 0 0 4px #7dffb0,0 3px 0 #0f4654}
 #spk{display:flex;flex-direction:column;gap:5px;align-items:flex-start;pointer-events:none}#spk span{background:#103f4be6;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -183,8 +183,10 @@ const nf=n=>Number(n).toLocaleString('he-IL');
 const kmt=d=>d<10?(Math.round(d*10)/10).toString():String(Math.round(d));
 
 // ---------- saved progress
-let S={fuel:0,found:{},mute:false};
+let S={fuel:0,found:{},mute:true,mic0:true};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('eifo')||'{}'))}catch(e){}
+// quiet start: game sounds off and microphone closed, applied once to players saved before this default
+if(!S.quiet)Object.assign(S,{quiet:1,mute:true,mic0:true});
 const save=()=>{try{localStorage.setItem('eifo',JSON.stringify(S))}catch(e){}};
 
 // ---------- modes
@@ -343,7 +345,7 @@ function score(c,dest,dm,t0){
 function anthem(dm,skip=0){hush();if(S.mute||skip>1.5)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state!='running')ac.resume();const g=ac.createGain(),k=ac.createDynamicsCompressor();g.gain.value=.62;g.connect(k).connect(ac.destination);mus=g;score(ac,g,dm,ac.currentTime+.05)}catch(e){}}
 const thunk=()=>tone(210,0,.1,'sine',.35,70),cheer=q=>(q>.98?[523,659,784,1047]:q>.6?[523,659,784]:q>.25?[440,523]:[260,196]).forEach((f,i)=>tone(f,i*.09,.26));
 const muteI=()=>$('bMute').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>'+(S.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12"/>')+'</svg>';
-$('bMute').onclick=()=>{S.mute=!S.mute;hush();save();muteI();tone(523)};
+$('bMute').onclick=()=>{S.mute=!S.mute;hush();save();muteI();soundUI();tone(523)};
 
 // ---------- game
 let G=null,recent=[];const TANK=250,BLITZ=60;
@@ -447,7 +449,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='9',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='10',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300;
 let N=null;const PUB='eifo-zeh-baaretz/v2-public/',rid=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
@@ -568,7 +570,7 @@ const lobS=(t,bad)=>{const e=$('lobS');if(e){e.hidden=!t;e.textContent=t;e.class
 // nickname first, always
 function gate(code){
  if(!CANNET){panel(`<h2>אונליין</h2><p>המשחק עם חברים מרחוק עובד באתר של המשחק:</p><div class="row"><a class="cta" href="https://jageroy.github.io/" target="_blank" rel="noopener"><bdi>jageroy.github.io</bdi></a><button class="alt" id="lH">לתפריט</button></div>`);$('lH').onclick=home;return}
- panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><p style="font-size:14px;margin:16px 0 0">בכניסה ללובי נפתחת שיחה קולית עם כל מי שבפנים. אפשר להשתיק את עצמכם בכל רגע.</p><button class="alt" id="lH" style="margin-top:14px">לתפריט</button>`);
+ panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><p style="font-size:14px;margin:16px 0 0">בכניסה ללובי שומעים את מי שמדבר בפנים. המיקרופון שלכם סגור עד שתפתחו אותו.</p><button class="alt" id="lH" style="margin-top:14px">לתפריט</button>`);
  $('lK').value=S.nick||'';$('lH').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()};
  const nick=()=>{const v=cleanNick($('lK').value);if(!v){lobS('צריך לבחור כינוי לפני שנכנסים',1);$('lK').focus();return}S.nick=v;save();return v};
  const join=c=>{const v=nick();if(v&&S.out==c)return lobS('המנהל הוציא אתכם מהלובי הזה',1);if(v)connect(c,'g',v)};
@@ -587,8 +589,8 @@ function introFrame(){const o=N.R,dm=o.md=='dm',e=$('intro');clearTimeout(introT
  e.className=dm?'d':'';e.innerHTML=`<div class="wv"></div><div class="all">${LOGO[o.md]}<h2>${MODE[o.md].n}</h2><p>${dm?'בכל נעיצה הכי רחוק נפסל. האחרון שנשאר לוקח את הסיבוב.':'כמה שיותר קרוב, יותר נקודות. מי שצובר הכי הרבה מנצח.'}</p></div><div class="sh1"></div>`;e.hidden=false;
  anthem(dm,(INTRO-o.left)/1000);fly(fit(geo(ALL)),600)}
 function lobbyFrame(){const host=N.role=='h',url=SITE+'#r'+N.code,msg='בואו לשחק איתי ב"איפה זה בארץ": '+url;N.sig='';
- panel(`<h2>הלובי</h2><div class="big"><bdi>${N.code}</bdi></div><div class="row"><button class="alt" id="lS">הזמנת חברים</button><button class="alt" id="lC">העתקת קישור</button></div><p id="lobS" role="status" style="margin:14px 0 0">מתחברים</p><div id="lQ" hidden></div><button class="vx" id="lV"></button><ul class="ros" id="lL"></ul>`+modeCards(host)+(host?'<button class="tog" id="lP" role="switch"><i></i><span>הלובי מופיע ברשימה הפתוחה</span></button>':'')+(host?'<button class="cta full" id="lG" disabled>מתחילים</button>':'')+`<button class="alt" id="lH" style="margin-top:14px">${host?'סגירת הלובי':'יציאה'}</button>`);
- $('lH').onclick=home;$('lV').onclick=micTap;voiceUI();if(host){$('lM').onclick=e=>{const b=e.target.closest('button');if(!b)return;N.H.md=b.dataset.m;tone(N.H.md=='dm'?110:523,0,.2);N.send();keep()};$('lG').onclick=hostStart;$('lQ').onclick=reqClick;const sw=()=>$('lP').setAttribute('aria-checked',!N.H.hid);sw();$('lP').onclick=()=>{const H=N.H;H.hid=!H.hid;if(H.hid){H.req={};advert(N,1)}else advert(N);sw();keep();reqFill()};reqFill()}
+ panel(`<h2>הלובי</h2><div class="big"><bdi>${N.code}</bdi></div><div class="row"><button class="alt" id="lS">הזמנת חברים</button><button class="alt" id="lC">העתקת קישור</button></div><p id="lobS" role="status" style="margin:14px 0 0">מתחברים</p><div id="lQ" hidden></div><div class="vx2"><button class="vx" id="lV"></button><button class="vx" id="lA"></button></div><ul class="ros" id="lL"></ul>`+modeCards(host)+(host?'<button class="tog" id="lP" role="switch"><i></i><span>הלובי מופיע ברשימה הפתוחה</span></button>':'')+(host?'<button class="cta full" id="lG" disabled>מתחילים</button>':'')+`<button class="alt" id="lH" style="margin-top:14px">${host?'סגירת הלובי':'יציאה'}</button>`);
+ $('lH').onclick=home;$('lV').onclick=micTap;$('lA').onclick=()=>$('bMute').onclick();soundUI();voiceUI();if(host){$('lM').onclick=e=>{const b=e.target.closest('button');if(!b)return;N.H.md=b.dataset.m;tone(N.H.md=='dm'?110:523,0,.2);N.send();keep()};$('lG').onclick=hostStart;$('lQ').onclick=reqClick;const sw=()=>$('lP').setAttribute('aria-checked',!N.H.hid);sw();$('lP').onclick=()=>{const H=N.H;H.hid=!H.hid;if(H.hid){H.req={};advert(N,1)}else advert(N);sw();keep();reqFill()};reqFill()}
  $('lS').onclick=async()=>{if(navigator.share)try{await navigator.share({text:msg});return}catch(x){if(x.name=='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
  $('lC').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('lC').textContent='הועתק'}catch(x){$('lC').textContent='ההעתקה נחסמה'}};
  $('lL').onclick=e=>{const v=e.target.closest('.hr');if(v){const i=v.dataset.id;SHH.has(i)?SHH.delete(i):SHH.add(i);const q=X&&X.peers[i];if(q&&q.au)q.au.muted=SHH.has(i);return lobbyFill()}const b=e.target.closest('.kick');if(!b)return;const id=b.dataset.id;if(N.sure!=id){N.sure=id;lobbyFill();return}N.sure=null;N.H.kick.push(id);delete N.H.ps[id];N.send();keep()};
@@ -661,7 +663,7 @@ const eligible=id=>{const o=N&&N.R;return!!o&&o.ps.filter(q=>q[2]).sort((a,b)=>a
 async function voiceJoin(){if(X||!N)return;const x=X={ep:rid(),peers:{},mu:!!S.mic0,stream:null,why:'wait',lv:{}};voiceUI();
  if(!window.RTCPeerConnection||!window.crypto||!crypto.subtle){x.why='none';return voiceUI()}
  try{x.kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);x.pk=b64(await crypto.subtle.exportKey('raw',x.kp.publicKey))}catch(e){x.why='none';return voiceUI()}
- try{const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(X!=x){m.getTracks().forEach(t=>t.stop());return}x.stream=m;x.why='';m.getAudioTracks().forEach(t=>{t.enabled=!x.mu;t.onended=()=>{if(X==x){x.stream=null;x.why='deny';voiceUI()}}});meter(x,'me',m)}
+ if(x.mu)x.why='mu';else try{const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(X!=x){m.getTracks().forEach(t=>t.stop());return}x.stream=m;x.why='';m.getAudioTracks().forEach(t=>{t.enabled=!x.mu;t.onended=()=>{if(X==x){x.stream=null;x.why='deny';voiceUI()}}});meter(x,'me',m)}
  catch(e){if(X!=x)return;x.why=e&&e.name=='NotFoundError'?'nomic':'deny'}
  x.go=true;x.iv=setInterval(()=>voiceTick(x),3000);x.lt=setInterval(()=>levels(x),160);voiceTick(x);voiceUI()}
 function voiceEnd(){const x=X;if(!x)return;vsend('all',{v:2,id:N.id,ep:x.ep,x:1});X=null;clearInterval(x.iv);clearInterval(x.lt);for(const i in x.peers)hang(x.peers[i]);if(x.stream)x.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});SHH.clear()}
@@ -700,14 +702,15 @@ function levels(x){if(X!=x)return;const now=Date.now(),on=[];for(const i in x.lv
  const sig=on.join();if(sig==x.on)return;x.on=sig;x.talk=on;talkUI()}
 function talkUI(){const on=X&&X.talk||[],me=N&&N.id;document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('talk',on.includes(e.dataset.v==me?'me':e.dataset.v)));$('bMic').classList.toggle('talk',on.includes('me'));
  $('spk').innerHTML=N&&N.R&&!$('hud').hidden?on.filter(i=>i!='me').slice(0,4).map(i=>{const q=N.R.ps.find(q=>q[0]==i);return q?`<span>${esc(q[1])}</span>`:''}).join(''):''}
-const voiceOf=i=>{if(!X)return'';if(i==N.id)return X.stream?(X.mu?'מושתק':''):'';const v=N.vs[i],p=X.peers[i];return!v?'':p&&p.tries>1&&(!p.pc||p.pc.connectionState!='connected')?'אין חיבור קולי':v.mu?'מושתק':p&&p.pc&&p.pc.connectionState=='connected'?'בשיחה':'מתחבר לשיחה'};
+const voiceOf=i=>{if(!X)return'';if(i==N.id)return X.mu||!X.stream?'מושתק':'';const v=N.vs[i],p=X.peers[i];return!v?'':p&&p.tries>1&&(!p.pc||p.pc.connectionState!='connected')?'אין חיבור קולי':v.mu?'מושתק':p&&p.pc&&p.pc.connectionState=='connected'?'בשיחה':'מתחבר לשיחה'};
 function voiceUI(){const x=X,b=$('bMic'),e=$('lV');if(!N){b.hidden=true;return}const live=x&&x.stream&&!x.mu,full=x&&x.go&&N.R&&!eligible(N.id)&&!Object.keys(x.peers).length;
  b.hidden=!x||x.why=='none'||full;b.innerHTML=live?MIC:MICX;b.classList.toggle('off',!live);b.setAttribute('aria-label',live?'השתקת המיקרופון':'הפעלת המיקרופון');
- if(e){const t=!x||x.why=='none'?['אין שיחה קולית','הדפדפן הזה לא תומך. נסו כרום או ספארי.']:x.why=='wait'?['פותחים שיחה קולית','אשרו גישה למיקרופון כשהדפדפן שואל']:full?['השיחה הקולית מלאה',`עד ${VMAX} משתתפים בשיחה`]:!x.stream?['אתם שומעים, אבל לא נשמעים',x.why=='nomic'?'לא נמצא מיקרופון. לחצו לנסות שוב':'אין אישור למיקרופון. לחצו לנסות שוב']:x.mu?['אתם מושתקים','לחצו כדי לדבר']:['המיקרופון פתוח','לחצו כדי להשתיק את עצמכם'];
-  const h=(live?MIC:MICX)+`<span>${t[0]}<small>${t[1]}</small></span>`;if(e.H!=h){e.H=h;e.innerHTML=h}e.classList.toggle('off',!!(x&&x.stream&&x.mu))}
+ if(e){const t=!x||x.why=='none'?['אין שיחה קולית','הדפדפן הזה לא תומך. נסו כרום או ספארי.']:x.why=='wait'?['פותחים שיחה קולית','אשרו גישה למיקרופון כשהדפדפן שואל']:full?['השיחה הקולית מלאה',`עד ${VMAX} משתתפים בשיחה`]:!x.stream&&x.why!='mu'?['אתם שומעים, אבל לא נשמעים',x.why=='nomic'?'לא נמצא מיקרופון. לחצו לנסות שוב':'אין אישור למיקרופון. לחצו לנסות שוב']:x.mu?['המיקרופון סגור','לחצו כדי לדבר']:['המיקרופון פתוח','לחצו לסגירה'];
+  const h=(live?MIC:MICX)+`<span>${t[0]}<small>${t[1]}</small></span>`;if(e.H!=h){e.H=h;e.innerHTML=h}e.classList.toggle('on',!!live)}
  if($('lL')&&N.R&&N.R.ph=='lobby'&&!$('lob').hidden)lobbyFill();talkUI()}
-function micTap(){const x=X;if(!x){voiceJoin();return}if(x.why=='wait'||x.why=='none')return;if(!x.stream){voiceEnd();voiceJoin();return}x.mu=!x.mu;S.mic0=x.mu;save();x.stream.getAudioTracks().forEach(t=>t.enabled=!x.mu);voiceTick(x)}
+function micTap(){const x=X;if(!x){voiceJoin();return}if(x.why=='wait'||x.why=='none')return;if(!x.stream){const q=[...SHH];S.mic0=false;save();voiceEnd();q.forEach(i=>SHH.add(i));voiceJoin().then(()=>{if(X&&!X.stream){S.mic0=true;save()}});return}x.mu=!x.mu;S.mic0=x.mu;save();x.stream.getAudioTracks().forEach(t=>t.enabled=!x.mu);voiceTick(x)}
 $('bMic').onclick=micTap;
+function soundUI(){const e=$('lA');if(!e)return;e.innerHTML=(S.mute?SPKX:SPK)+`<span>${S.mute?'צלילי המשחק כבויים':'צלילי המשחק פועלים'}<small>${S.mute?'לחצו להפעלה':'לחצו לכיבוי'}</small></span>`;e.classList.toggle('on',!S.mute)}
 // a browser that blocked playback lets it start on the next touch
 document.addEventListener('pointerdown',()=>{if(X)for(const i in X.peers){const a=X.peers[i].au;if(a&&a.paused)a.play().catch(()=>{})}});
 addEventListener('pagehide',()=>{if(X&&N)vsend('all',{v:2,id:N.id,ep:X.ep,x:1})});
