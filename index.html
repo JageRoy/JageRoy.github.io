@@ -287,7 +287,7 @@ function draw(now){
  if(!bare){const used=[];let n=0;const lim=k<.12?-1:k<.38?1:k<.95?2:3;
   for(const s of shieldPts){if(s[0]>lim)break;const x=sx(s[2]),y=sy(s[3]);if(x<-20||y<-20||x>W+20||y>H+20)continue;const q=k<.3?44:58;if(used.some(u=>Math.abs(u[0]-x)<q&&Math.abs(u[1]-y)<q*.62||u[2]==s[1]&&Math.hypot(u[0]-x,u[1]-y)<190))continue;used.push([x,y,s[1]]);shield(s[0],s[1],x,y);if(++n>70)break}}
  if(!G&&!$('home').hidden){const used=[];for(const p of P)if(S.found[p.n]){const x=sx(p.x),y=sy(p.y);g.fillStyle='#fff';g.beginPath();g.arc(x,y,4.6,0,7);g.fill();g.fillStyle='#d3321d';g.beginPath();g.arc(x,y,3.1,0,7);g.fill();const w=p.n.length*8+10;if(!used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<17)){used.push([x,y,w]);halo(p.n,x,y-13,'14px '+F,'#17302b')}}}
- if(G&&G.fx&&G.fx.fog&&!G.shown&&!G.over){const[x,y]=FP||[W/2,H/2],q=Math.max(26,Math.min(120,290*V.k)),f=g.createRadialGradient(x,y,q*.55,x,y,q);f.addColorStop(0,'#dfe6e800');f.addColorStop(1,'#dfe6e8fa');g.fillStyle=f;g.fillRect(0,0,W,H)}
+ if(G&&G.fx&&G.fx.fog&&!G.shown&&!G.over){const[x,y]=FP||[W/2,H/2],q=Math.max(80,Math.min(240,Math.min(W,H)*.42,680*V.k)),f=g.createRadialGradient(x,y,q*.55,x,y,q);f.addColorStop(0,'#dfe6e800');f.addColorStop(1,'#dfe6e8fa');g.fillStyle=f;g.fillRect(0,0,W,H)}
  const RED=['#ec4a33','#a31f0f'],BLU=['#3d8ff0','#154a94'];
  if(G&&G.fx&&G.fx.spy&&!G.shown&&N&&N.R.sp)for(const q of N.R.sp){if(q[0]==N.id)continue;const u=N.R.ps.find(z=>z[0]==q[0]),x=sx(wx(q[1])),y=sy(wy(q[2]));if(!u)continue;const c=col(u[4]);if(q[3])pin(x,y,...c);else{g.fillStyle='#fff';g.beginPath();g.arc(x,y,8,0,7);g.fill();g.fillStyle=c[0];g.beginPath();g.arc(x,y,5.5,0,7);g.fill()}halo(u[1],x,y-(q[3]?55:17),'700 14px '+F2,'#17302b')}
  if(T){const t=calm?1:Math.min(1,(now-G.tAt)/(G.mode=='blitz'?250:700)),e=1-(1-t)**3,px=sx(G.p.x),py=sy(G.p.y),M=G.marks;
@@ -457,7 +457,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='13',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='14',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300,PERK=15e3;
 // long games stop twice, evenly spaced; whoever leads picks one edge over everyone else for the coming round only
