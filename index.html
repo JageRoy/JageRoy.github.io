@@ -109,6 +109,7 @@ h1{font-size:clamp(34px,4.6vw,50px)}
 .pk{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}#hud.nz .zoom{display:none}
 .tg{display:grid;gap:8px;max-height:44vh;overflow:auto}.tg button{display:flex;align-items:center;gap:11px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;min-height:50px;text-align:start}.tg b{flex:1;font:400 18px/1.2 "Secular One",Arial,sans-serif;overflow-wrap:anywhere}
 .pk button{display:flex;align-items:center;gap:9px;background:#fff;color:var(--ink);border:3px solid #fff;border-radius:11px;padding:7px 9px;text-align:start;min-height:74px;font-size:13px;line-height:1.25}.pk svg{flex:none;width:32px;height:32px}.pk b{display:block;font:400 17px/1.2 "Secular One",Arial,sans-serif}.pk .dim{opacity:.4}.pk button[disabled]{cursor:default}.pk .my{background:#ffe27a;border-color:#d3321d}
+.on{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:20px;padding:4px 14px;margin:9px 0 2px;font-weight:700}.on::before{content:"";width:10px;height:10px;border-radius:50%;background:#ffffff70}.on.live::before{background:#6dff9f}
 .pd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
 .lab{display:block;text-align:start;font-weight:700;margin:12px 0 5px}
 #lob .full{width:100%;margin-top:14px}
@@ -514,7 +515,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // The lobby's creator runs the game. Players publish their own small state (nickname, vote, pin); the host
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. There is no cap on the number of players.
-const BUILD='20',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='21',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300,PERK=9e3,DRAW=4900,SPIN=4900,MINE_KM=28;
 // long games stop on the way, evenly spaced: twice in 10 rounds, three times in 15; whoever leads spins a wheel, and its penalty hits everyone else for the coming round only
@@ -569,10 +570,10 @@ function connect(code,role,nick,old){unbrowse();if(N)leave();
  n.links=RELAYS.map(u=>relay(u,subs,(o,t)=>{if(N!=n)return;if(t.startsWith(n.vb))return void onVoice(o);if(role=='h')t.startsWith(PUB)?takeReq(o):take(o);else if(valid(o))apply(o)}));
  n.send=bye=>{if(role=='h'){const o=roomState(n);if(bye)o.bye=1;const j=JSON.stringify(o);n.links.forEach(l=>l.pub(base+'h',j));advert(n,bye);if(!bye)apply(o)}
   else{const j=JSON.stringify({v:2,s:n.sq=Math.max((n.sq||0)+1,Date.now()),id:n.id,nick:n.nick,vt:n.vt,pin:n.pin,pk:n.pk,lv:n.lv,mn:n.mn,gs:n.gs,tg:n.tg,bye:bye?1:0});n.links.forEach(l=>l.pub(base+'p',j))}};
- n.iv=setInterval(()=>{n.send();netStatus()},role=='h'?2000:3000);
+ n.iv=setInterval(()=>{n.send();n.hi=(n.hi||0)+1;if(n.hi%2)hello(n.links,n.id);netStatus()},role=='h'?2000:3000);
  if(role=='h'){me();n.hv=setInterval(()=>N==n&&hostTick(),200)}
  try{history.replaceState(null,'','#r'+code)}catch(e){}keep();lobbyFrame();n.send();voiceJoin()}
-function leave(){voiceEnd();const n=N;N=null;clearInterval(n.iv);clearInterval(n.hv);n.send(1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function leave(){voiceEnd();const n=N;N=null;clearInterval(n.iv);clearInterval(n.hv);n.send(1);hello(n.links,n.id,1);setTimeout(()=>n.links.forEach(l=>l.end()),400);keep();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 // every local change goes through here: the host handles its own like anyone else's
 const sendMine=()=>me();
 function me(){if(N.role=='h')take({v:2,s:N.sq=Math.max((N.sq||0)+1,Date.now()),id:N.id,nick:N.nick,vt:N.vt,pin:N.pin,pk:N.pk,lv:N.lv,mn:N.mn,gs:N.gs,tg:N.tg,bye:0});else N.send();keep()}
@@ -641,15 +642,19 @@ function reqFill(){const H=N&&N.H,q=H?Object.entries(H.req):[],inLobby=$('lQ'),b
 const reqClick=e=>{const b=e.target.closest('button[data-id]');if(b)decide(b.dataset.id,b.className=='yes')};
 $('req').onclick=reqClick;
 // browsing: listen to every advert, ask one host at a time
+const hello=(links,id,x)=>{const j=JSON.stringify({v:2,id,x:x?1:0});links.forEach(l=>l.pub(PUB+'here/'+id,j))};
 let B=null;const refused=new Set();
-function browse(getNick){const b=B={id:rid(),list:{},ask:null,born:Date.now(),sig:null};
- b.links=RELAYS.map(u=>relay(u,[PUB+'open/+',PUB+'ans/'+b.id],(o,t)=>{if(B!=b||!o||o.v!==2||typeof o.pub!='string'||!/^[a-z0-9]{8,24}$/.test(o.pub))return;
+function browse(getNick){const b=B={id:rid(),list:{},here:{},ask:null,born:Date.now(),sig:null};
+ b.links=RELAYS.map(u=>relay(u,[PUB+'open/+',PUB+'here/+',PUB+'ans/'+b.id],(o,t)=>{if(B!=b||!o||o.v!==2)return;
+  if(t.startsWith(PUB+'here/')){if(typeof o.id!='string'||!/^[a-z0-9]{4,12}$/.test(o.id)||o.id==b.id)return;if(o.x)delete b.here[o.id];else if(b.here[o.id]||Object.keys(b.here).length<5000)b.here[o.id]=Date.now();return b.count()}
+  if(typeof o.pub!='string'||!/^[a-z0-9]{8,24}$/.test(o.pub))return;
   if(t.startsWith(PUB+'ans/')){if(!b.ask||b.ask.pub!=o.pub)return;if(/^\d{6}$/.test(o.code)){const k=b.ask.nick;if(S.out==o.code){S.out=0;save()}connect(String(o.code),'g',k)}else{refused.add(o.pub);b.ask=null;b.fill()}return}
   const nick=cleanNick(o.nick),old=b.list[o.pub];if(old&&!(o.s>old.s))return;if(o.x){delete b.list[o.pub];b.fill();return}
   if(!nick||!num(o.s)||!Number.isInteger(o.n)||Object.keys(b.list).length>=200&&!old)return;b.list[o.pub]={nick,n:o.n,ph:o.ph,md:o.md,s:o.s,seen:Date.now()};b.fill()}));
  const tell=x=>{if(b.ask){const j=JSON.stringify({v:2,id:b.id,nick:b.ask.nick,x});b.links.forEach(l=>l.pub(PUB+'req/'+b.ask.pub,j))}};
- b.tick=()=>{const now=Date.now();for(const k in b.list)if(now-b.list[k].seen>12e3)delete b.list[k];if(b.ask&&!b.list[b.ask.pub]){b.ask=null;lobS('הלובי נסגר',1)}tell(0);b.fill()};
- b.end=()=>{if(b.ask)tell(1);clearInterval(b.iv);setTimeout(()=>b.links.forEach(l=>l.end()),300)};
+ b.count=()=>{const e=$('lW');if(!e)return;const n=Object.keys(b.here).length+1,up=b.links.some(l=>l.up),old=Date.now()-b.born>4500,t=!up?(old?'אין חיבור לשרת':'בודקים מי מחובר'):n>1?nf(n)+' מחוברים עכשיו':old?'רק אתם מחוברים כרגע':'בודקים מי מחובר';if(e.textContent!=t)e.textContent=t;e.classList.toggle('live',up&&n>1)};
+ b.tick=()=>{const now=Date.now();for(const k in b.here)if(now-b.here[k]>14e3)delete b.here[k];hello(b.links,b.id);b.count();for(const k in b.list)if(now-b.list[k].seen>12e3)delete b.list[k];if(b.ask&&!b.list[b.ask.pub]){b.ask=null;lobS('הלובי נסגר',1)}tell(0);b.fill()};
+ b.end=()=>{hello(b.links,b.id,1);if(b.ask)tell(1);clearInterval(b.iv);setTimeout(()=>b.links.forEach(l=>l.end()),300)};
  b.fill=()=>{const e=$('lO2');if(!e)return;const L=Object.entries(b.list).sort((a,c)=>(a[1].ph!='lobby')-(c[1].ph!='lobby')||c[1].n-a[1].n),up=b.links.some(l=>l.up),old=Date.now()-b.born>4500,sig=JSON.stringify([L.map(([k,v])=>[k,v.nick,v.n,v.ph,v.md]),b.ask,[...refused],up,old]);if(sig==b.sig)return;b.sig=sig;
   e.innerHTML=L.length?`<ul class="ros">${L.map(([k,v])=>{const mine=b.ask&&b.ask.pub==k,no=refused.has(k);return`<li><b>הלובי של ${esc(v.nick)}<small>${v.n==1?'שחקן אחד':v.n+' שחקנים'}${v.md=='dm'?', Deathmatch':''}${v.ph=='lobby'?'':', באמצע משחק'}</small></b>${mine?`<button class="kick" data-c="1">ביטול</button>`:`<button class="yes" data-k="${k}" ${no||b.ask?'disabled':''}>${no?'לא אושר':'בקשה להיכנס'}</button>`}</li>${mine?'<li class="wait">מחכים לאישור של '+esc(v.nick)+'</li>':''}`}).join('')}</ul>`:`<p class="none">${!up&&old?'אין חיבור לשרת, מנסים שוב':!old?'מחפשים לובים פתוחים':'אין כרגע לובי פתוח. פתחו אחד, וכולם יראו אותו כאן.'}</p>`};
  $('lO2').onclick=e=>{const c=e.target.closest('[data-c]'),k=e.target.closest('[data-k]');if(c){tell(1);b.ask=null;b.id_=0;b.fill()}else if(k&&!k.disabled){const v=getNick();if(!v)return;b.ask={pub:k.dataset.k,nick:v};lobS('');tell(0);b.fill()}};
@@ -696,7 +701,7 @@ const lobS=(t,bad)=>{const e=$('lobS');if(e){e.hidden=!t;e.textContent=t;e.class
 // nickname first, always
 function gate(code){
  if(!CANNET){panel(`<h2>אונליין</h2><p>המשחק עם חברים מרחוק עובד באתר של המשחק:</p><div class="row"><a class="cta" href="https://jageroy.github.io/" target="_blank" rel="noopener"><bdi>jageroy.github.io</bdi></a><button class="alt" id="lH">לתפריט</button></div>`);$('lH').onclick=home;return}
- panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2><form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><p style="font-size:14px;margin:16px 0 0">בכניסה ללובי שומעים את מי שמדבר בפנים. המיקרופון שלכם סגור עד שתפתחו אותו.</p><button class="alt" id="lH" style="margin-top:14px">לתפריט</button>`);
+ panel(`<h2>${code?'הוזמנתם למשחק':'משחק אונליין'}</h2>${code?'':'<div class="on" id="lW" role="status">בודקים מי מחובר</div>'}<form id="lF" style="display:block;border:0;margin:0;padding:0"><label class="lab" for="lK">הכינוי שלכם</label><input id="lK" maxlength="14" autocomplete="nickname" placeholder="איך יקראו לכם?"><p id="lobS" class="bad" role="alert" hidden style="margin:10px 0 0"></p>`+(code?`<button class="cta full">כניסה ללובי <bdi>${code}</bdi></button>`:`<div class="lab" style="margin-top:18px">לובים פתוחים עכשיו</div><div id="lO2"></div><button class="cta full" id="lO">פתיחת לובי חדש</button><label class="lab" for="lI" style="margin-top:16px">יש לכם קוד? נכנסים בלי אישור</label><div style="display:flex;gap:10px"><input id="lI" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="קוד בן 6 ספרות"><button class="alt" type="button" id="lJ">כניסה</button></div>`)+`</form><p style="font-size:14px;margin:16px 0 0">בכניסה ללובי שומעים את מי שמדבר בפנים. המיקרופון שלכם סגור עד שתפתחו אותו.</p><button class="alt" id="lH" style="margin-top:14px">לתפריט</button>`);
  $('lK').value=S.nick||'';$('lH').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()};
  const nick=()=>{const v=cleanNick($('lK').value);if(!v){lobS('צריך לבחור כינוי לפני שנכנסים',1);$('lK').focus();return}S.nick=v;save();return v};
  const join=c=>{const v=nick();if(v&&S.out==c)return lobS('המנהל הוציא אתכם מהלובי הזה',1);if(v)connect(c,'g',v)};
@@ -882,7 +887,7 @@ $('bMic').onclick=micTap;
 function soundUI(){const e=$('lA');if(!e)return;e.innerHTML=(S.mute?SPKX:SPK)+`<span>${S.mute?'צלילי המשחק כבויים':'צלילי המשחק פועלים'}<small>${S.mute?'לחצו להפעלה':'לחצו לכיבוי'}</small></span>`;e.classList.toggle('on',!S.mute)}
 // a browser that blocked playback lets it start on the next touch
 document.addEventListener('pointerdown',()=>{if(X)for(const i in X.peers){const a=X.peers[i].au;if(a&&a.paused)a.play().catch(()=>{})}});
-addEventListener('pagehide',()=>{if(X&&N)vsend('all',{v:2,id:N.id,ep:X.ep,x:1})});
+addEventListener('pagehide',()=>{if(N)hello(N.links,N.id,1);if(B)hello(B.links,B.id,1);if(X&&N)vsend('all',{v:2,id:N.id,ep:X.ep,x:1})});
 
 // ---------- loop
 function frame(t){
