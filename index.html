@@ -249,7 +249,7 @@ function size(){const w=W,o=Vt?Vt.b:V;W=app.clientWidth;H=app.clientHeight;R=Mat
 function fly(v,ms=750){v=clampV({...v});if(calm||ms==0){V=v;Vt=null;dirty=true;return}Vt={a:{...V},b:v,t:performance.now(),ms};vel=null}
 // FL is -1 while the map is upside down; QX, QY shift it while it shakes
 const sx=x=>(x-V.x)*V.k*FL+W/2+QX,sy=y=>(y-V.y)*V.k*FL+H/2+QY,ix=x=>(x-W/2-QX)/V.k*FL+V.x,iy=y=>(y-H/2-QY)/V.k*FL+V.y;
-const frz=()=>!!(G&&!G.shown&&!G.over&&(G.vm=='puz'||G.vm=='tray'||G.dark));
+const frz=()=>!!(G&&!G.shown&&!G.over&&(G.vm=='tray'||G.dark));
 const locked=()=>frz()||!!(G&&G.fx&&G.fx.lock&&!G.shown);
 function zoomAt(f,x=W/2,y=H/2){if(locked())return;const a=ix(x),b=iy(y);Vt=null;V.k*=f;clampV(V);V.x+= a-ix(x);V.y+=b-iy(y);clampV(V);dirty=true}
 
@@ -299,14 +299,19 @@ function kidMap(){if(!KID){kidMake();document.fonts?.load?.('700 20px "Playpen S
  at(35.27,32.72,.55,()=>{g.strokeStyle='#2f8f3c';L([0,22],[1,2]);g.strokeStyle=ink;for(let i=0;i<5;i++)C(Math.cos(i*1.257)*9,Math.sin(i*1.257)*9-4,6,'#ff7ab8');C(0,-4,5,'#ffd92e')});
  const z=Math.max(.5,Math.min(2.6,k/.2)),w=(t,lon,lat,q,a,c)=>{g.save();g.translate(sx(wx(lon)),sy(wy(lat)));g.rotate(a);g.font='700 '+q*z+'px '+K;g.fillStyle=c;g.fillText(t,0,0);g.restore()};
  w('ים',34.33,32.62,34,-.12,'#1b5fb0');w('פה חם',34.9,30.98,15,.1,'#b5361c');w('ציור של '+G.fx.kid,33.82,30.78,15,-.1,ink);w('כיתה א׳',33.88,30.58,14,-.06,'#d3321d');
- pzBlit();ownPin(performance.now())}
+}
 const oc=document.createElement('canvas'),og=oc.getContext('2d');
 const pzOn=()=>G&&G.pz&&!G.shown&&!G.over;
 function pzRect(){const a=sx(wx(34.1)),b=sx(wx(36)),c=sy(wy(33.42)),d=sy(wy(29.36));return[Math.min(a,b),Math.min(c,d),Math.abs(b-a)/2,Math.abs(d-c)/3]}
 // where a point of the true map is shown among the shuffled pieces, and back
 function pz(x,y,back){if(!pzOn())return[x,y];const[a,b,w,h]=pzRect(),c=Math.floor((x-a)/w),q=Math.floor((y-b)/h);if(c<0||c>1||q<0||q>2)return back?null:[x,y];const i=q*2+c,j=back?G.pz[i]:G.pz.indexOf(i);return[x+(j%2-c)*w,y+((j>>1)-q)*h]}
-function pzBlit(){if(!pzOn())return;const[a,b,w,h]=pzRect();if(oc.width!=cv.width||oc.height!=cv.height){oc.width=cv.width;oc.height=cv.height}og.drawImage(cv,0,0);flat();g.fillStyle='#24505c';g.fillRect(0,0,W,H);
- G.pz.forEach((i,j)=>{const X=a+j%2*w,Y=b+(j>>1)*h;g.save();g.beginPath();g.rect(X+1.5,Y+1.5,w-3,h-3);g.clip();g.setTransform(1,0,0,1,0,0);g.drawImage(oc,(X-a-i%2*w)*R,(Y-b-(i>>1)*h)*R);g.restore();flat();g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(X+1.5,Y+1.5,w-3,h-3)})}
+// the shuffled map. While all of it is on screen one drawing is cut into pieces; zoomed in, a piece may come from a part
+// that is off screen, so every visible slot gets the map drawn again, shifted to bring its own piece there
+function pieced(map){if(!pzOn())return map();const[a,b,w,h]=pzRect(),whole=a>=0&&b>=0&&a+2*w<=W&&b+3*h<=H,x0=QX,y0=QY;
+ if(whole){map();if(oc.width!=cv.width||oc.height!=cv.height){oc.width=cv.width;oc.height=cv.height}og.drawImage(cv,0,0)}flat();g.fillStyle='#24505c';g.fillRect(0,0,W,H);
+ G.pz.forEach((i,j)=>{const X=a+j%2*w,Y=b+(j>>1)*h,dx=(j%2-i%2)*w,dy=((j>>1)-(i>>1))*h;if(X>W||Y>H||X+w<0||Y+h<0)return;g.save();flat();g.beginPath();g.rect(X+1.5,Y+1.5,w-3,h-3);g.clip();
+  if(whole){g.setTransform(1,0,0,1,0,0);g.drawImage(oc,dx*R,dy*R)}else{QX=x0+dx;QY=y0+dy;map();QX=x0;QY=y0}
+  g.restore();flat();g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(X+1.5,Y+1.5,w-3,h-3)})}
 function bomb(x,y,nick,hot){const q=MINE_KM/.1112*V.k;g.fillStyle=hot?'#d3321d4d':'#d3321d2b';g.strokeStyle='#a31f0f';g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.arc(x,y,q,0,7);g.fill();g.stroke();g.setLineDash([]);
  g.strokeStyle='#17282c';g.lineWidth=3;g.lineCap='round';for(let i=0;i<8;i++){const a=i*Math.PI/4;g.beginPath();g.moveTo(x+Math.cos(a)*8,y+Math.sin(a)*8);g.lineTo(x+Math.cos(a)*13,y+Math.sin(a)*13);g.stroke()}g.fillStyle='#17282c';g.beginPath();g.arc(x,y,9.5,0,7);g.fill();g.fillStyle=hot?'#ff5a40':'#ffc917';g.beginPath();g.arc(x,y,3.4,0,7);g.fill();if(nick)halo(nick,x,y+24,'700 13px '+F2,'#7a1510')}
 function ball(x,y){g.fillStyle='#1a263055';g.beginPath();g.ellipse(x+5,y+9,14,7,0,0,7);g.fill();const m=g.createRadialGradient(x-5,y-6,2,x,y,16);m.addColorStop(0,'#fff');m.addColorStop(.25,G.col?G.col[0]:'#ec4a33');m.addColorStop(1,G.col?G.col[1]:'#a31f0f');g.fillStyle=m;g.beginPath();g.arc(x,y,14,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,y,2.2,0,7);g.fill()}
@@ -321,7 +326,10 @@ function roll(t){const dt=Math.min(.05,(t-(G.rt||t))/1000);G.rt=t;let ax=TL.on?T
 function draw(now){
  flat();g.textAlign='center';g.textBaseline='middle';try{g.direction='rtl'}catch(e){}
  if(G&&G.dark&&!G.shown&&!G.over)return darkMap(now);
- if(G&&G.fx&&G.fx.kid&&!G.shown&&!G.over)return kidMap();
+ if(G&&G.fx&&G.fx.kid&&!G.shown&&!G.over){pieced(kidMap);return ownPin(performance.now())}
+ pieced(landMap);
+ overlay(now)}
+function landMap(){
  g.fillStyle='#3f93a6';g.fillRect(0,0,W,H);
  world();g.lineJoin='round';
  for(const[w,c]of[[46,'#4a9eae'],[28,'#5cacb8'],[13,'#7bc0c5']]){g.lineWidth=w/V.k;g.strokeStyle=c;g.stroke(land)}
@@ -348,7 +356,8 @@ function draw(now){
  if(!bare){const used=[];let n=0;const lim=k<.12?-1:k<.38?1:k<.95?2:3;
   for(const s of shieldPts){if(s[0]>lim)break;const x=sx(s[2]),y=sy(s[3]);if(x<-20||y<-20||x>W+20||y>H+20)continue;const q=k<.3?44:58;if(used.some(u=>Math.abs(u[0]-x)<q&&Math.abs(u[1]-y)<q*.62||u[2]==s[1]&&Math.hypot(u[0]-x,u[1]-y)<190))continue;used.push([x,y,s[1]]);shield(s[0],s[1],x,y);if(++n>70)break}}
  if(!G&&!$('home').hidden){const used=[];for(const p of P)if(S.found[p.n]){const x=sx(p.x),y=sy(p.y);g.fillStyle='#fff';g.beginPath();g.arc(x,y,4.6,0,7);g.fill();g.fillStyle='#d3321d';g.beginPath();g.arc(x,y,3.1,0,7);g.fill();const w=p.n.length*8+10;if(!used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<17)){used.push([x,y,w]);halo(p.n,x,y-13,'14px '+F,'#17302b')}}}
- pzBlit();
+}
+function overlay(now){const k=V.k,T=G&&G.shown&&G.mode!='north';
  if(G&&G.fx&&G.fx.fog&&!G.shown&&!G.over){const[x,y]=FP||[W/2,H/2],q=Math.max(80,Math.min(240,Math.min(W,H)*.42,680*V.k)),f=g.createRadialGradient(x,y,q*.55,x,y,q);f.addColorStop(0,'#dfe6e800');f.addColorStop(1,'#dfe6e8fa');g.fillStyle=f;g.fillRect(0,0,W,H)}
  const RED=['#ec4a33','#a31f0f'],BLU=['#3d8ff0','#154a94'];
  if(G&&G.fx&&G.fx.spy&&!G.shown&&N&&N.R.sp)for(const q of N.R.sp){if(q[0]==N.id)continue;const u=N.R.ps.find(z=>z[0]==q[0]),[x,y]=pz(sx(wx(q[1])),sy(wy(q[2])));if(!u)continue;const c=col(u[4]);if(q[3])pin(x,y,...c);else{g.fillStyle='#fff';g.beginPath();g.arc(x,y,8,0,7);g.fill();g.fillStyle=c[0];g.beginPath();g.arc(x,y,5.5,0,7);g.fill()}halo(u[1],x,y-(q[3]?55:17),'700 14px '+F2,'#17302b')}
@@ -522,7 +531,7 @@ function finish(){const m=G.mode,L=G.log,o=G;G.over=true;G.shown=false;G.pin=nul
 // publishes the state of the whole room. Both repeat it every few seconds through public MQTT relays, so a
 // dropped connection or a phone switching apps heals by itself. If the host leaves or goes silent, the player who
 // joined earliest takes over under a higher term number; an old host that comes back sees it and becomes a player. There is no cap on the number of players.
-const BUILD='24',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BUILD='25',SITE='https://jageroy.github.io/?v='+BUILD,RELAYS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const CANNET=/github\.io$|^localhost$/.test(location.hostname)||location.protocol=='file:';
 const ROUNDS=[3,5,10,15],SECS=[10,20,30,60],VOTE=25e3,REVEAL=11e3,INTRO=6300,PERK=9e3,DRAW=4900,SPIN=4900,MINE_KM=28;
 // long games stop on the way, evenly spaced: twice in 10 rounds, three times in 15; whoever leads spins a wheel, and its penalty hits everyone else for the coming round only
@@ -792,7 +801,7 @@ function pieces(q){const R=seeded(q+3);for(;;){const a=[0,1,2,3,4,5];for(let i=5
 function effects(){const o=N.R,l=o.ps.find(q=>PERKS[q[9]])||[],hx=N.mine&&PERKS[N.mine[13]],hk=hx&&hx.k;if(!l.length&&!hk)return{text:''};const k=l.length?PERKS[l[9]].k:'',own=l[0]==N.id,to=o.ps.find(q=>q[0]==o.tg),c=k=='curse'&&o.tg==N.id,on=x=>!!k&&!own&&k==x||hk==x,by=' בגלל '+l[1];
  return{bare:on('road')||c,fog:on('fog')||c,flip:on('flip'),lock:on('lock'),shake:on('shake'),kid:on('kid')?l[1]||N.nick:'',spied:on('spy'),spy:own&&k=='spy',
   text:(hk?'תפוח האדמה נתן לכם: '+hx.n+(k?'. ':''):'')+(!k?'':own?{road:'העלמתם את הכבישים לאחרים',fog:'שלחתם ערפל לאחרים',flip:'הפכתם לאחרים את המפה',lock:'נעלתם לאחרים את הזום',shake:'המפה של האחרים רועדת',kid:'האחרים קיבלו ציור של ילד',spy:'אתם רואים את הנעצים של כולם',curse:'קיללתם את '+(to?to[1]:'')}[k]:c?'קיבלתם קללה מ־'+l[1]+': ערפל ובלי כבישים':{road:'בלי כבישים'+by,fog:'ערפל'+by,flip:'מפה הפוכה'+by,lock:'בלי זום'+by,shake:'מפה רועדת'+by,kid:'מפת ילדים'+by,spy:l[1]+' רואה איפה אתם נועצים',curse:'הקללה הפעם על '+(to?to[1]:'')}[k])}}
-function playFrame(){const o=N.R,p=target(o),mining=o.ph=='mine',vm=o.ph=='play'?o.rm:null,fx=mining?{text:''}:effects(),out=o.md=='dm'&&!(N.mine&&N.mine[6]);FL=fx.flip&&!out?-1:1;$('hud').classList.toggle('nz',!!fx.lock&&!out||vm=='puz'||vm=='tray');$('lob').onclick=null;$('lob').hidden=$('end').hidden=$('home').hidden=true;$('hud').hidden=false;$('hud').classList.remove('q');app.classList.add('play');voiceUI();
+function playFrame(){const o=N.R,p=target(o),mining=o.ph=='mine',vm=o.ph=='play'?o.rm:null,fx=mining?{text:''}:effects(),out=o.md=='dm'&&!(N.mine&&N.mine[6]);FL=fx.flip&&!out?-1:1;$('hud').classList.toggle('nz',!!fx.lock&&!out||vm=='tray');$('lob').onclick=null;$('lob').hidden=$('end').hidden=$('home').hidden=true;$('hud').hidden=false;$('hud').classList.remove('q');app.classList.add('play');voiceUI();
  G={mode:'net',st:MD.net,log:[],sum:0,fuel:TANK,wins:[0,0],p,pin:null,marks:[],shown:false,wait:false,two:null,tick:99,col:col(N.mine?N.mine[4]:0),vm,mining,pz:vm=='puz'?pieces(o.k*50+o.n):null,mines:N.mn&&N.mn[0]==o.k&&N.mn[1]==o.n&&!mining?[{x:wx(N.mn[2]),y:wy(N.mn[3]),nick:'המוקש שלכם'}]:null};
  $('score').hidden=false;$('score2').hidden=$('gauge').hidden=$('opts').hidden=$('res').hidden=$('board').hidden=$('hint').hidden=true;$('score').className='stone';$('score').lastElementChild.textContent=o.md=='dm'?'ניצחונות':'נקודות';
  $('act').hidden=false;$('ask').hidden=true;$('go').disabled=true;$('go').textContent='לחצו על המפה';$('name').textContent=p.mid?p.mid[0].n+' ↔ '+p.mid[1].n:o.rm=='mix'&&o.ph!='reveal'?jumble(p.n,o.k*50+o.n):p.n;$('name').classList.toggle('sm',!!p.mid);$('tilt').hidden=true;$('tbar').hidden=false;swing();fly(fit(geo(ALL),vm=='puz'||vm=='tray'||vm=='blind'?(W<=640?[198,14,100,14]:[190,90,90,90]):pads()),600);
